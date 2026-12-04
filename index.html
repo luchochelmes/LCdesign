@@ -41,10 +41,11 @@
   .proj-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: object-position 3.5s linear, transform 0.6s ease; }
   .proj-card:hover .proj-shot { object-position: bottom center; transform: scale(1.06); }
   .testi-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-  .testi-track { display: flex; width: max-content; gap: 20px; }
+  .testi-track { display: flex; width: max-content; gap: 20px; align-items: flex-start; }
   .testi-row-offset { padding-left: 170px; }
   .testi-card { flex: 0 0 320px; width: 320px; border: 1px solid rgba(26,26,26,0.12); border-radius: 18px; padding: 26px 24px 22px; background: #F4F3EC; display: flex; flex-direction: column; gap: 14px; }
   .nav-burger { display: none; background: none; border: 1px solid rgba(26,26,26,0.2); border-radius: 10px; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .nav-link-section.is-active { opacity: 1; color: #1E4230; font-weight: 600; }
   @media (prefers-reduced-motion: no-preference) {
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -154,6 +155,9 @@
           </div>
         </article>
       </sc-for>
+      <sc-if value="{{ noProyectos }}" hint-placeholder-val="{{ false }}">
+        <p class="reveal" style="margin: 0; font-size: 16px; color: rgba(26,26,26,0.7);">Estoy cargando los proyectos — mientras tanto, escribime y te muestro el catálogo completo.</p>
+      </sc-if>
     </div>
   </section>
 
@@ -179,6 +183,11 @@
       <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 20ch;">Lo que dicen mis clientes.</h2>
       <a href="{{ reviewWaLink }}" target="_blank" rel="noopener" class="reveal" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(26,26,26,0.2); padding: 13px 20px; border-radius: 999px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; transition-delay: 0.14s;" style-hover="border-color: #1E4230; background: rgba(26,26,26,0.04);">¿Trabajaste conmigo? Dejá tu reseña</a>
     </div>
+    <sc-if value="{{ noTestimonios }}" hint-placeholder-val="{{ false }}">
+      <div class="reveal" style="max-width: 1120px; margin: 34px auto 60px; padding: 0 22px;">
+        <p style="margin: 0; font-size: 16px; color: rgba(26,26,26,0.7);">Todavía no hay reseñas publicadas — escribime si trabajaste conmigo y querés dejar la tuya.</p>
+      </div>
+    </sc-if>
     <div class="reveal" style="margin-top: 34px; padding: 4px 0 60px; display: flex; flex-direction: column; gap: 20px;">
       <div class="testi-row">
         <div class="testi-track testi-track-left">
@@ -234,7 +243,7 @@
   <section id="contacto" style="background: #1E4230; color: #F4F3EC;">
     <div style="max-width: 1120px; margin: 0 auto; padding: 64px 22px 56px;">
       <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(32px, 8vw, 56px); line-height: 1.03; letter-spacing: -0.035em; margin: 0; max-width: 18ch;">Contame qué necesitás.</h2>
-      <p class="reveal" style="font-size: clamp(17px, 4.2vw, 19px); line-height: 1.55; color: rgba(244,243,236,0.72); margin: 18px 0 0; max-width: 40ch; transition-delay: 0.08s;">Respondo el mismo día. Un mensaje corto con tu negocio y qué te gustaría es suficiente para arrancar.</p>
+      <p class="reveal" style="font-size: clamp(17px, 4.2vw, 19px); line-height: 1.55; color: rgba(244,243,236,0.72); margin: 18px 0 0; max-width: 40ch; transition-delay: 0.08s;">Respondo el mismo día. Un mensaje corto con tu negocio y qué te gustaría es suficiente para&nbsp;arrancar.</p>
       <a href="{{ mailLink }}" target="_blank" rel="noopener" class="reveal" style="margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 12px; background: #8A9A4B; color: #1A1A1A; padding: 22px 26px; border-radius: 16px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(18px, 4.6vw, 22px); letter-spacing: -0.02em; min-height: 68px; max-width: 520px; transition-delay: 0.16s;" style-hover="background: #9BAB5C; color: #1A1A1A;">Contactame</a>
       <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; font-size: 17px;">
         <a href="{{ waLink }}" target="_blank" rel="noopener" style="color: #F4F3EC; border-bottom: 1px solid rgba(244,243,236,0.3); padding-bottom: 2px;" style-hover="color: #8A9A4B; border-color: #8A9A4B;">{{ waDisplay }}</a>
@@ -359,6 +368,20 @@ class Component extends DCLogic {
     document.querySelectorAll(".testi-row").forEach((row) => {
       row.addEventListener("touchstart", () => row.classList.toggle("is-paused"), { passive: true });
     });
+    if (window.IntersectionObserver) {
+      const sectionIds = ["trabajos", "servicios", "opiniones"];
+      const navIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          document.querySelectorAll('a.nav-link-section[href="#' + entry.target.id + '"]').forEach((a) => {
+            a.classList.toggle("is-active", entry.isIntersecting);
+          });
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) navIo.observe(el);
+      });
+    }
   }
   renderVals() {
     const p = this.props;
@@ -383,6 +406,34 @@ class Component extends DCLogic {
     const toggleMobileNav = () => this.setState((s) => ({ mobileNavOpen: !s.mobileNavOpen }));
     const closeMobileNav = () => this.setState({ mobileNavOpen: false });
     const waDisplay = "+" + tel.slice(0, 2) + " " + tel.slice(2, 3) + " " + tel.slice(3, 6) + " " + tel.slice(6, 9) + " " + tel.slice(9);
+    const proyectos = [
+      { cliente: "QCortesano", rubro: "Barbería", resultado: "Sistema de turnos con selección de barbero y horario. Los clientes reservan solos, sin mensajes cruzados.", link: "https://qcortesanos.vercel.app", shot: "images/qcortesano.jpg" },
+      { cliente: "Tossi Barbería", rubro: "Barbería", resultado: "Reservas online por barbero con precios claros y panel de administración para gestionar la agenda.", link: "https://tossibarberia.vercel.app", shot: "images/tossibarberia.jpg" },
+      { cliente: "LBestudio", rubro: "Barbería", resultado: "Rediseño completo: turnero con horarios en tiempo real, precios y seña del 50% claros por servicio, y ubicación con horarios de atención.", link: "https://lbestudio.vercel.app", shot: "images/laestudio.jpg" },
+      { cliente: "Illios", rubro: "Indumentaria", resultado: "Catálogo online de botas importadas con envíos a todo el país y asesoramiento por WhatsApp.", link: "https://illios.vercel.app", shot: "images/illios.jpg" },
+      { cliente: "Onze", rubro: "App a medida", resultado: "Plataforma que conecta jugadores y equipos de fútbol según posición, zona y modalidad de juego.", link: "https://onzefutbol.github.io", shot: "images/onze.jpg" },
+      { cliente: "Mate", rubro: "App a medida", resultado: "Hub académico con materias, cronograma, apuntes, flashcards y tutor con IA para estudiantes.", link: "https://matestudio.vercel.app", shot: "images/mate.jpg" },
+      { cliente: "AFA", rubro: "App a medida", resultado: "Página para mostrar y organizar turnos de fútbol sintético y pádel.", link: "https://afapadel.vercel.app", shot: "images/afa.png" },
+      { cliente: "Emme Distribuidora", rubro: "Distribuidora / Mayorista", resultado: "Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.", link: "https://emmedistribuidora.vercel.app", shot: "images/emme.jpg" },
+      { cliente: "Orbe", rubro: "Tienda de relojes", resultado: "Tienda online de relojes de diseño propio, con ficha de producto detallada, cuotas sin interés y compra directa desde el sitio.", link: "https://orbe.com.ar", shot: "images/orbe.jpg" },
+      { cliente: "Fufa Food", rubro: "Restaurante", resultado: "Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan \"Donde el hambre se rinde\" presentes en cada sección.", link: "https://fufafood.vercel.app", shot: "images/fufafood.png" },
+      { cliente: "Homer", rubro: "Alimento para mascotas", resultado: "Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.", link: "https://homerab.vercel.app", shot: "images/homerab.png" },
+      { cliente: "Decants Córdoba", rubro: "Perfumería", resultado: "Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.", link: "https://decantscba.vercel.app", shot: "images/decantscba.png" }
+    ];
+    const servicios = [
+      { titulo: "Páginas web", detalle: "Landings claras y rápidas, pensadas para que te contacten desde el celular." },
+      { titulo: "Sistemas de turnos", detalle: "Tus clientes reservan online y vos ves la agenda ordenada, sin mensajes cruzados." },
+      { titulo: "Apps a medida", detalle: "Herramientas hechas para cómo trabaja tu negocio, no al revés." },
+      { titulo: "Logo y branding", detalle: "Identidad visual completa: logo, colores y uso en redes y cartelería." }
+    ];
+    const testimonios = [
+      { nombre: "Valentín", negocio: "QCortesano", texto: "Antes perdía horas del día contestando mensajes para coordinar turnos. Ahora los clientes eligen barbero y horario solos desde el celular, y yo me enfoco en cortar. Cambió totalmente la organización del local." },
+      { nombre: "Diego", negocio: "Tossi Barbería", texto: "Lo que más valoro es el panel para gestionar la agenda entre Santiago y yo sin pisarnos los turnos. Los precios quedaron clarísimos para el cliente y bajaron un montón las consultas por WhatsApp." },
+      { nombre: "Daniela", negocio: "Illios", texto: "Necesitaba un catálogo prolijo para mostrar los modelos de botas sin depender de subir todo a Instagram. Luciano armó algo simple que puedo actualizar yo misma cada temporada. Muy conforme con el resultado." },
+      { nombre: "Sebastián", negocio: "Onze", texto: "Somos varios los que organizamos los partidos del grupo y siempre terminaba en quilombo de mensajes para armar los equipos. Con la plataforma cada uno carga su posición y zona, y arrancar un picado nuevo es cuestión de minutos." },
+      { nombre: "Bautista", negocio: "Mate", texto: "La uso todos los días para el cronograma de la facu. Tener las materias, los apuntes y el tutor con IA en un solo lugar me cambió la forma de organizarme para los parciales." },
+      { nombre: "Mateo", negocio: "Orbe", texto: "Quería vender los relojes sin depender solo de Instagram y Mercado Libre. La tienda quedó con las fichas de producto bien detalladas y las cuotas sin interés ayudaron un montón a cerrar ventas directo desde la web." }
+    ];
     return {
       nombre, email, waDisplay,
       waLink: "https://wa.me/" + tel + "?text=" + encodeURIComponent("Hola! Vi tu portfolio y quería consultarte por un proyecto."),
@@ -395,35 +446,10 @@ class Component extends DCLogic {
       showPrefs: S.modal === "prefs",
       analyticsPref: S.analyticsPref,
       mobileNavOpen: S.mobileNavOpen,
+      noProyectos: proyectos.length === 0,
+      noTestimonios: testimonios.length === 0,
       acceptCookies, rejectCookies, openPrefs, openTerminos, openCookiePolicy, closeModal, toggleAnalytics, savePrefs, stopProp, toggleMobileNav, closeMobileNav,
-      proyectos: [
-        { cliente: "QCortesano", rubro: "Barbería", resultado: "Sistema de turnos con selección de barbero y horario. Los clientes reservan solos, sin mensajes cruzados.", link: "https://qcortesanos.vercel.app", shot: "images/qcortesano.jpg" },
-        { cliente: "Tossi Barbería", rubro: "Barbería", resultado: "Reservas online por barbero con precios claros y panel de administración para gestionar la agenda.", link: "https://tossibarberia.vercel.app", shot: "images/tossibarberia.jpg" },
-        { cliente: "LBestudio", rubro: "Barbería", resultado: "Rediseño completo: turnero con horarios en tiempo real, precios y seña del 50% claros por servicio, y ubicación con horarios de atención.", link: "https://lbestudio.vercel.app", shot: "images/laestudio.jpg" },
-        { cliente: "Illios", rubro: "Indumentaria", resultado: "Catálogo online de botas importadas con envíos a todo el país y asesoramiento por WhatsApp.", link: "https://illios.vercel.app", shot: "images/illios.jpg" },
-        { cliente: "Onze", rubro: "App a medida", resultado: "Plataforma que conecta jugadores y equipos de fútbol según posición, zona y modalidad de juego.", link: "https://onzefutbol.github.io", shot: "images/onze.jpg" },
-        { cliente: "Mate", rubro: "App a medida", resultado: "Hub académico con materias, cronograma, apuntes, flashcards y tutor con IA para estudiantes.", link: "https://matestudio.vercel.app", shot: "images/mate.jpg" },
-        { cliente: "AFA", rubro: "App a medida", resultado: "Página para mostrar y organizar turnos de fútbol sintético y pádel.", link: "https://afapadel.vercel.app", shot: "images/afa.png" },
-        { cliente: "Emme Distribuidora", rubro: "Distribuidora / Mayorista", resultado: "Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.", link: "https://emmedistribuidora.vercel.app", shot: "images/emme.jpg" },
-        { cliente: "Orbe", rubro: "Tienda de relojes", resultado: "Tienda online de relojes de diseño propio, con ficha de producto detallada, cuotas sin interés y compra directa desde el sitio.", link: "https://orbe.com.ar", shot: "images/orbe.jpg" },
-        { cliente: "Fufa Food", rubro: "Restaurante", resultado: "Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan \"Donde el hambre se rinde\" presentes en cada sección.", link: "https://fufafood.vercel.app", shot: "images/fufafood.png" },
-        { cliente: "Homer", rubro: "Alimento para mascotas", resultado: "Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.", link: "https://homerab.vercel.app", shot: "images/homerab.png" },
-        { cliente: "Decants Córdoba", rubro: "Perfumería", resultado: "Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.", link: "https://decantscba.vercel.app", shot: "images/decantscba.png" }
-      ],
-      servicios: [
-        { titulo: "Páginas web", detalle: "Landings claras y rápidas, pensadas para que te contacten desde el celular." },
-        { titulo: "Sistemas de turnos", detalle: "Tus clientes reservan online y vos ves la agenda ordenada, sin mensajes cruzados." },
-        { titulo: "Apps a medida", detalle: "Herramientas hechas para cómo trabaja tu negocio, no al revés." },
-        { titulo: "Logo y branding", detalle: "Identidad visual completa: logo, colores y uso en redes y cartelería." }
-      ],
-      testimonios: [
-        { nombre: "Valentín", negocio: "QCortesano", texto: "Antes perdía horas del día contestando mensajes para coordinar turnos. Ahora los clientes eligen barbero y horario solos desde el celular, y yo me enfoco en cortar. Cambió totalmente la organización del local." },
-        { nombre: "Diego", negocio: "Tossi Barbería", texto: "Lo que más valoro es el panel para gestionar la agenda entre Santiago y yo sin pisarnos los turnos. Los precios quedaron clarísimos para el cliente y bajaron un montón las consultas por WhatsApp." },
-        { nombre: "Daniela", negocio: "Illios", texto: "Necesitaba un catálogo prolijo para mostrar los modelos de botas sin depender de subir todo a Instagram. Luciano armó algo simple que puedo actualizar yo misma cada temporada. Muy conforme con el resultado." },
-        { nombre: "Sebastián", negocio: "Onze", texto: "Somos varios los que organizamos los partidos del grupo y siempre terminaba en quilombo de mensajes para armar los equipos. Con la plataforma cada uno carga su posición y zona, y arrancar un picado nuevo es cuestión de minutos." },
-        { nombre: "Bautista", negocio: "Mate", texto: "La uso todos los días para el cronograma de la facu. Tener las materias, los apuntes y el tutor con IA en un solo lugar me cambió la forma de organizarme para los parciales." },
-        { nombre: "Mateo", negocio: "Orbe", texto: "Quería vender los relojes sin depender solo de Instagram y Mercado Libre. La tienda quedó con las fichas de producto bien detalladas y las cuotas sin interés ayudaron un montón a cerrar ventas directo desde la web." }
-      ]
+      proyectos, servicios, testimonios
     };
   }
 }
