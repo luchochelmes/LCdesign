@@ -6,6 +6,7 @@
 <title>Chedesign — Luciano Chelmes | Diseño y desarrollo web</title>
 <meta name="description" content="Chedesign: diseño y desarrollo de páginas web, sistemas de turnos y apps a medida para negocios locales en Córdoba, Argentina." />
 <meta name="theme-color" content="#1E4230" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta name="google-site-verification" content="0-_6LKb2x3-Z3agWdUzMS3nAJa3UAyPhC14bE1cVYho" />
 <link rel="canonical" href="https://chedesign.vercel.app" />
 <meta property="og:type" content="website" />
@@ -43,6 +44,7 @@
   .testi-track { display: flex; width: max-content; gap: 20px; }
   .testi-row-offset { padding-left: 170px; }
   .testi-card { flex: 0 0 320px; width: 320px; border: 1px solid rgba(26,26,26,0.12); border-radius: 18px; padding: 26px 24px 22px; background: #F4F3EC; display: flex; flex-direction: column; gap: 14px; }
+  .nav-burger { display: none; background: none; border: 1px solid rgba(26,26,26,0.2); border-radius: 10px; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
   @media (prefers-reduced-motion: no-preference) {
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -54,7 +56,7 @@
     .reveal-grid > .reveal:nth-child(6) { transition-delay: 0.4s; }
     .testi-track-left { animation: testi-left 22s linear infinite; }
     .testi-track-right { animation: testi-right 19s linear infinite; }
-    .testi-row:hover .testi-track { animation-play-state: paused; }
+    .testi-row:hover .testi-track, .testi-row.is-paused .testi-track { animation-play-state: paused; }
     @keyframes testi-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes testi-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   }
@@ -65,6 +67,7 @@
     .stats-grid > div > div:last-child { margin-top: 0 !important; text-align: right; }
     .testi-card { flex: 0 0 260px; width: 260px; }
     .testi-row-offset { padding-left: 120px; }
+    .nav-burger { display: inline-flex !important; }
   }
 </style>
 </helmet>
@@ -78,9 +81,24 @@
         <a href="#servicios" class="nav-link-section" style="opacity: 0.7;">Servicios</a>
         <a href="#opiniones" class="nav-link-section" style="opacity: 0.7;">Opiniones</a>
         <a href="{{ waLink }}" target="_blank" rel="noopener" style="background: #1E4230; color: #F4F3EC; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px;" style-hover="background: #8A9A4B; color: #1A1A1A;">WhatsApp</a>
+        <button type="button" class="nav-burger" onClick="{{ toggleMobileNav }}" aria-label="Abrir menú">
+          <svg width="18" height="13" viewBox="0 0 18 13" fill="none" aria-hidden="true"><path d="M0 1H18" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/><path d="M0 6.5H18" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/><path d="M0 12H18" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </nav>
     </div>
   </header>
+
+  <sc-if value="{{ mobileNavOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 140; background: rgba(26,26,26,0.5);" onClick="{{ closeMobileNav }}">
+      <div style="position: absolute; top: 0; right: 0; bottom: 0; width: min(78vw, 320px); background: #FDFDF7; box-shadow: -16px 0 40px rgba(26,26,26,0.22); padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 2px;" onClick="{{ stopProp }}">
+        <button type="button" onClick="{{ closeMobileNav }}" aria-label="Cerrar menú" style="align-self: flex-end; background: none; border: 0; font-size: 26px; line-height: 1; color: rgba(26,26,26,0.5); cursor: pointer; padding: 4px; margin-bottom: 20px;">×</button>
+        <a href="#trabajos" onClick="{{ closeMobileNav }}" style="padding: 14px 2px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 19px; border-bottom: 1px solid rgba(26,26,26,0.1);">Trabajos</a>
+        <a href="#servicios" onClick="{{ closeMobileNav }}" style="padding: 14px 2px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 19px; border-bottom: 1px solid rgba(26,26,26,0.1);">Servicios</a>
+        <a href="#opiniones" onClick="{{ closeMobileNav }}" style="padding: 14px 2px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 19px; border-bottom: 1px solid rgba(26,26,26,0.1);">Opiniones</a>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" onClick="{{ closeMobileNav }}" style="margin-top: 20px; display: inline-flex; align-items: center; justify-content: center; background: #1E4230; color: #F4F3EC; padding: 15px 20px; border-radius: 12px; font-weight: 600; font-size: 16px; min-height: 52px;">Escribime por WhatsApp</a>
+      </div>
+    </div>
+  </sc-if>
 
   <section id="top" style="max-width: 1120px; margin: 0 auto; padding: 56px 22px 64px;">
     <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(26,26,26,0.15); border-radius: 999px; padding: 6px 13px 6px 10px; font-size: 13px; letter-spacing: 0.01em;">
@@ -96,15 +114,15 @@
     <div class="stats-grid" style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: rgba(26,26,26,0.12); border: 1px solid rgba(26,26,26,0.12); border-radius: 16px; overflow: hidden;">
       <div style="background: #F4F3EC; padding: 18px 20px;">
         <div style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em;">12</div>
-        <div style="font-size: 14px; color: rgba(26,26,26,0.6); margin-top: 3px;">proyectos entregados</div>
+        <div style="font-size: 14px; color: rgba(26,26,26,0.7); margin-top: 3px;">proyectos entregados</div>
       </div>
       <div style="background: #F4F3EC; padding: 18px 20px;">
         <div style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em;">7 días</div>
-        <div style="font-size: 14px; color: rgba(26,26,26,0.6); margin-top: 3px;">una web simple, online</div>
+        <div style="font-size: 14px; color: rgba(26,26,26,0.7); margin-top: 3px;">una web simple, online</div>
       </div>
       <div style="background: #F4F3EC; padding: 18px 20px;">
         <div style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em;">1 a 1</div>
-        <div style="font-size: 14px; color: rgba(26,26,26,0.6); margin-top: 3px;">hablás siempre conmigo</div>
+        <div style="font-size: 14px; color: rgba(26,26,26,0.7); margin-top: 3px;">hablás siempre conmigo</div>
       </div>
     </div>
   </section>
@@ -112,16 +130,14 @@
   <section id="sobre-mi" style="border-top: 1px solid rgba(26,26,26,0.1); background: #1E4230; color: #F4F3EC;">
     <div style="max-width: 1120px; margin: 0 auto; padding: 56px 22px 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; align-items: start;">
       <div class="reveal">
-        <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,243,236,0.5);">Sobre mí</div>
-        <h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(28px, 6.5vw, 40px); line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 18ch;">Un solo responsable, de la idea al sitio publicado.</h2>
+        <h2 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(28px, 6.5vw, 40px); line-height: 1.08; letter-spacing: -0.03em; margin: 0; max-width: 18ch;">Un solo responsable, de la idea al sitio publicado.</h2>
       </div>
       <p class="reveal" style="font-size: clamp(17px, 4.2vw, 19px); line-height: 1.6; color: rgba(244,243,236,0.78); margin: 0; text-wrap: pretty; transition-delay: 0.1s;">Soy estudiante de Ingeniería en Sistemas y empecé a trabajar en el desarrollo y diseño de páginas web. Me gusta crear sitios modernos, simples y pensados para que realmente ayuden a cada negocio a crecer y mostrar lo que ofrece. Elegirme significa trabajar conmigo de forma cercana, personalizada y a un precio accesible, mientras sigo creciendo y poniendo todo mi compromiso en cada proyecto.</p>
     </div>
   </section>
 
   <section id="trabajos" style="max-width: 1120px; margin: 0 auto; padding: 60px 22px;">
-    <div class="reveal" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,26,26,0.5);">Trabajos</div>
-    <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 20ch; transition-delay: 0.08s;">Proyectos reales, negocios reales.</h2>
+    <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 20ch;">Proyectos reales, negocios reales.</h2>
     <div class="reveal-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 34px;">
       <sc-for list="{{ proyectos }}" as="p" hint-placeholder-count="6">
         <article class="proj-card reveal" style="border: 1px solid rgba(26,26,26,0.12); border-radius: 20px; overflow: hidden; background: #FDFDF7; display: flex; flex-direction: column;">
@@ -131,7 +147,7 @@
           <div style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
             <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
               <h3 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.02em; margin: 0;">{{ p.cliente }}</h3>
-              <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(26,26,26,0.5); white-space: nowrap;">{{ p.rubro }}</span>
+              <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(26,26,26,0.72); white-space: nowrap;">{{ p.rubro }}</span>
             </div>
             <p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(26,26,26,0.7); text-wrap: pretty;">{{ p.resultado }}</p>
             <a href="{{ p.link }}" target="_blank" rel="noopener" style="margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 16px; color: #1E4230;">Ver sitio <span aria-hidden="true">→</span></a>
@@ -143,8 +159,7 @@
 
   <section id="servicios" style="border-top: 1px solid rgba(26,26,26,0.1);">
     <div style="max-width: 1120px; margin: 0 auto; padding: 60px 22px;">
-      <div class="reveal" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,26,26,0.5);">Servicios</div>
-      <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 20ch; transition-delay: 0.08s;">En qué te puedo ayudar.</h2>
+      <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 20ch;">En qué te puedo ayudar.</h2>
       <div class="reveal-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 32px;">
         <sc-for list="{{ servicios }}" as="s" hint-placeholder-count="4">
           <div class="reveal" style="border-top: 2px solid #1E4230; padding: 18px 0 4px;">
@@ -161,8 +176,7 @@
 
   <section id="opiniones" style="border-top: 1px solid rgba(26,26,26,0.1); background: #FDFDF7; overflow: hidden;">
     <div style="max-width: 1120px; margin: 0 auto; padding: 60px 22px 0;">
-      <div class="reveal" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26,26,26,0.5);">Opiniones</div>
-      <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 20ch; transition-delay: 0.08s;">Lo que dicen mis clientes.</h2>
+      <h2 class="reveal" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 20ch;">Lo que dicen mis clientes.</h2>
       <a href="{{ reviewWaLink }}" target="_blank" rel="noopener" class="reveal" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(26,26,26,0.2); padding: 13px 20px; border-radius: 999px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; transition-delay: 0.14s;" style-hover="border-color: #1E4230; background: rgba(26,26,26,0.04);">¿Trabajaste conmigo? Dejá tu reseña</a>
     </div>
     <div class="reveal" style="margin-top: 34px; padding: 4px 0 60px; display: flex; flex-direction: column; gap: 20px;">
@@ -174,7 +188,7 @@
               <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(26,26,26,0.78); text-wrap: pretty; flex: 1;">{{ t.texto }}</p>
               <div style="margin-top: 4px;">
                 <div style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em;">{{ t.nombre }}</div>
-                <div style="font-size: 13px; color: rgba(26,26,26,0.55); margin-top: 2px;">{{ t.negocio }}</div>
+                <div style="font-size: 13px; color: rgba(26,26,26,0.72); margin-top: 2px;">{{ t.negocio }}</div>
               </div>
             </div>
           </sc-for>
@@ -184,7 +198,7 @@
               <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(26,26,26,0.78); text-wrap: pretty; flex: 1;">{{ t.texto }}</p>
               <div style="margin-top: 4px;">
                 <div style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em;">{{ t.nombre }}</div>
-                <div style="font-size: 13px; color: rgba(26,26,26,0.55); margin-top: 2px;">{{ t.negocio }}</div>
+                <div style="font-size: 13px; color: rgba(26,26,26,0.72); margin-top: 2px;">{{ t.negocio }}</div>
               </div>
             </div>
           </sc-for>
@@ -198,7 +212,7 @@
               <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(26,26,26,0.78); text-wrap: pretty; flex: 1;">{{ t.texto }}</p>
               <div style="margin-top: 4px;">
                 <div style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em;">{{ t.nombre }}</div>
-                <div style="font-size: 13px; color: rgba(26,26,26,0.55); margin-top: 2px;">{{ t.negocio }}</div>
+                <div style="font-size: 13px; color: rgba(26,26,26,0.72); margin-top: 2px;">{{ t.negocio }}</div>
               </div>
             </div>
           </sc-for>
@@ -208,7 +222,7 @@
               <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(26,26,26,0.78); text-wrap: pretty; flex: 1;">{{ t.texto }}</p>
               <div style="margin-top: 4px;">
                 <div style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em;">{{ t.nombre }}</div>
-                <div style="font-size: 13px; color: rgba(26,26,26,0.55); margin-top: 2px;">{{ t.negocio }}</div>
+                <div style="font-size: 13px; color: rgba(26,26,26,0.72); margin-top: 2px;">{{ t.negocio }}</div>
               </div>
             </div>
           </sc-for>
@@ -225,7 +239,7 @@
       <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; font-size: 17px;">
         <a href="{{ waLink }}" target="_blank" rel="noopener" style="color: #F4F3EC; border-bottom: 1px solid rgba(244,243,236,0.3); padding-bottom: 2px;" style-hover="color: #8A9A4B; border-color: #8A9A4B;">{{ waDisplay }}</a>
       </div>
-      <div style="margin-top: 52px; padding-top: 20px; border-top: 1px solid rgba(244,243,236,0.15); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: rgba(244,243,236,0.45);">
+      <div style="margin-top: 52px; padding-top: 20px; border-top: 1px solid rgba(244,243,236,0.15); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: rgba(244,243,236,0.7);">
         <span>© 2026 {{ nombre }}</span>
         <span>Córdoba, Argentina</span>
         <button type="button" onClick="{{ openTerminos }}" style="background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;" style-hover="color: rgba(244,243,236,0.75);">Términos y condiciones</button>
@@ -306,7 +320,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;nombre&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Luciano Chelmes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Datos de contacto&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5493516598378&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Datos de contacto&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;lchelmes1011@gmail.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Datos de contacto&quot;}}">
 class Component extends DCLogic {
-  state = { modal: null, analyticsPref: false, consent: null };
+  state = { modal: null, analyticsPref: false, consent: null, mobileNavOpen: false, bannerReady: false };
 
   componentDidMount() {
     if (typeof window === "undefined") return;
@@ -328,6 +342,23 @@ class Component extends DCLogic {
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     }
+    const markBannerReady = () => {
+      this.setState({ bannerReady: true });
+      window.removeEventListener("scroll", markBannerReady);
+    };
+    window.addEventListener("scroll", markBannerReady, { passive: true, once: true });
+    setTimeout(markBannerReady, 2500);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      this.setState((s) => {
+        if (s.modal) return { modal: null };
+        if (s.mobileNavOpen) return { mobileNavOpen: false };
+        return s;
+      });
+    });
+    document.querySelectorAll(".testi-row").forEach((row) => {
+      row.addEventListener("touchstart", () => row.classList.toggle("is-paused"), { passive: true });
+    });
   }
   renderVals() {
     const p = this.props;
@@ -349,19 +380,22 @@ class Component extends DCLogic {
     const toggleAnalytics = () => this.setState((s) => ({ analyticsPref: !s.analyticsPref }));
     const savePrefs = () => saveConsent(S.analyticsPref);
     const stopProp = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+    const toggleMobileNav = () => this.setState((s) => ({ mobileNavOpen: !s.mobileNavOpen }));
+    const closeMobileNav = () => this.setState({ mobileNavOpen: false });
     const waDisplay = "+" + tel.slice(0, 2) + " " + tel.slice(2, 3) + " " + tel.slice(3, 6) + " " + tel.slice(6, 9) + " " + tel.slice(9);
     return {
       nombre, email, waDisplay,
       waLink: "https://wa.me/" + tel + "?text=" + encodeURIComponent("Hola! Vi tu portfolio y quería consultarte por un proyecto."),
       reviewWaLink: "https://wa.me/" + tel + "?text=" + encodeURIComponent("Hola! Quiero dejarte una reseña sobre el trabajo que hiciste para mi negocio."),
-      mailLink: "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent("Consulta desde el portfolio"),
-      showBanner: S.consent === null && S.modal === null,
+      mailLink: "mailto:" + email + "?subject=" + encodeURIComponent("Consulta desde el portfolio"),
+      showBanner: S.bannerReady && S.consent === null && S.modal === null,
       modalOpen: S.modal !== null,
       showTerminos: S.modal === "terminos",
       showCookiePolicy: S.modal === "cookies",
       showPrefs: S.modal === "prefs",
       analyticsPref: S.analyticsPref,
-      acceptCookies, rejectCookies, openPrefs, openTerminos, openCookiePolicy, closeModal, toggleAnalytics, savePrefs, stopProp,
+      mobileNavOpen: S.mobileNavOpen,
+      acceptCookies, rejectCookies, openPrefs, openTerminos, openCookiePolicy, closeModal, toggleAnalytics, savePrefs, stopProp, toggleMobileNav, closeMobileNav,
       proyectos: [
         { cliente: "QCortesano", rubro: "Barbería", resultado: "Sistema de turnos con selección de barbero y horario. Los clientes reservan solos, sin mensajes cruzados.", link: "https://qcortesanos.vercel.app", shot: "images/qcortesano.jpg" },
         { cliente: "Tossi Barbería", rubro: "Barbería", resultado: "Reservas online por barbero con precios claros y panel de administración para gestionar la agenda.", link: "https://tossibarberia.vercel.app", shot: "images/tossibarberia.jpg" },
