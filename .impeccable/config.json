@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "portfolio-landing/index.html"
+        ],
+        "createdAt": "2026-11-11T20:30:14.723Z",
+        "reason": "user explicitly requested continuous two-row offset marquee effect, matching homerab.vercel.app reference"
+      }
+    ]
+  }
+}
