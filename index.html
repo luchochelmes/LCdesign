@@ -38,7 +38,7 @@
   .proj-card { position: relative; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s ease, border-color 0.3s ease; }
   .proj-card:hover { transform: scale(1.045); box-shadow: 0 28px 56px -16px rgba(26,26,26,0.35); border-color: rgba(26,26,26,0.32); z-index: 5; }
   .proj-shot-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: #ECE8DF; }
-  .proj-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: object-position 3.5s linear, transform 0.6s ease; }
+  .proj-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: object-position var(--pan-duration, 3.5s) linear, transform 0.6s ease; }
   .proj-card:hover .proj-shot { object-position: bottom center; transform: scale(1.06); }
   .testi-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
   .testi-track { display: flex; width: max-content; gap: 20px; }
@@ -143,7 +143,7 @@
       <sc-for list="{{ proyectos }}" as="p" hint-placeholder-count="6">
         <article class="proj-card reveal" style="border: 1px solid rgba(26,26,26,0.12); border-radius: 20px; overflow: hidden; background: #FDFDF7; display: flex; flex-direction: column;">
           <div class="proj-shot-wrap">
-            <img class="proj-shot" src="{{ p.shot }}" alt="{{ p.cliente }}" loading="lazy" />
+            <img class="proj-shot" src="{{ p.shot }}" alt="{{ p.cliente }}" loading="lazy" style="--pan-duration: {{ p.pan }}s;" />
           </div>
           <div style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
             <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
@@ -417,19 +417,19 @@ class Component extends DCLogic {
     const closeMobileNav = () => this.setState({ mobileNavOpen: false });
     const waDisplay = "+" + tel.slice(0, 2) + " " + tel.slice(2, 3) + " " + tel.slice(3, 6) + " " + tel.slice(6, 9) + " " + tel.slice(9);
     const proyectos = [
-      { cliente: "QCortesano", rubro: "Barbería", resultado: "Sistema de turnos con selección de barbero y horario. Los clientes reservan solos, sin mensajes cruzados.", link: "https://qcortesanos.vercel.app", shot: "images/qcortesano.jpg" },
-      { cliente: "Tossi Barbería", rubro: "Barbería", resultado: "Reservas online por barbero con precios claros y panel de administración para gestionar la agenda.", link: "https://tossibarberia.vercel.app", shot: "images/tossibarberia.jpg" },
-      { cliente: "LBestudio", rubro: "Barbería", resultado: "Rediseño completo: turnero con horarios en tiempo real, precios y seña del 50% claros por servicio, y ubicación con horarios de atención.", link: "https://lbestudio.vercel.app", shot: "images/laestudio.jpg" },
-      { cliente: "Illios", rubro: "Indumentaria", resultado: "Catálogo online de botas importadas con envíos a todo el país y asesoramiento por WhatsApp.", link: "https://illios.vercel.app", shot: "images/illios.jpg" },
-      { cliente: "Onze", rubro: "App a medida", resultado: "Plataforma que conecta jugadores y equipos de fútbol según posición, zona y modalidad de juego.", link: "https://onzefutbol.github.io", shot: "images/onze.jpg" },
-      { cliente: "Mate", rubro: "App a medida", resultado: "Hub académico con materias, cronograma, apuntes, flashcards y tutor con IA para estudiantes.", link: "https://matestudio.vercel.app", shot: "images/mate.jpg" },
-      { cliente: "AFA", rubro: "App a medida", resultado: "Página para mostrar y organizar turnos de fútbol sintético y pádel.", link: "https://afapadel.vercel.app", shot: "images/afa.jpg" },
-      { cliente: "Emme Distribuidora", rubro: "Distribuidora / Mayorista", resultado: "Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.", link: "https://emmedistribuidora.vercel.app", shot: "images/emme.jpg" },
-      { cliente: "Orbe", rubro: "Tienda de relojes", resultado: "Tienda online de relojes de diseño propio, con ficha de producto detallada, cuotas sin interés y compra directa desde el sitio.", link: "https://orbe.com.ar", shot: "images/orbe.jpg" },
-      { cliente: "Fufa Food", rubro: "Restaurante", resultado: "Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan \"Donde el hambre se rinde\" presentes en cada sección.", link: "https://fufafood.vercel.app", shot: "images/fufafood.jpg" },
-      { cliente: "Homer", rubro: "Alimento para mascotas", resultado: "Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.", link: "https://homerab.vercel.app", shot: "images/homerab.jpg" },
-      { cliente: "Decants Córdoba", rubro: "Perfumería", resultado: "Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.", link: "https://decantscba.vercel.app", shot: "images/decantscba.jpg" },
-      { cliente: "SB Estudio", rubro: "Diseño de interiores", resultado: "Portfolio de un estudio de diseño interiorista con proyectos reales, proceso de trabajo y reserva de consulta online.", link: "https://sbestudio.vercel.app", shot: "images/sbestudio.jpg" }
+      { cliente: "QCortesano", rubro: "Barbería", resultado: "Sistema de turnos con selección de barbero y horario. Los clientes reservan solos, sin mensajes cruzados.", link: "https://qcortesanos.vercel.app", shot: "images/qcortesano.jpg", pan: 3.9 },
+      { cliente: "Tossi Barbería", rubro: "Barbería", resultado: "Reservas online por barbero con precios claros y panel de administración para gestionar la agenda.", link: "https://tossibarberia.vercel.app", shot: "images/tossibarberia.jpg", pan: 3.8 },
+      { cliente: "LBestudio", rubro: "Barbería", resultado: "Rediseño completo: turnero con horarios en tiempo real, precios y seña del 50% claros por servicio, y ubicación con horarios de atención.", link: "https://lbestudio.vercel.app", shot: "images/laestudio.jpg", pan: 3.6 },
+      { cliente: "Illios", rubro: "Indumentaria", resultado: "Catálogo online de botas importadas con envíos a todo el país y asesoramiento por WhatsApp.", link: "https://illios.vercel.app", shot: "images/illios.jpg", pan: 3.5 },
+      { cliente: "Onze", rubro: "App a medida", resultado: "Plataforma que conecta jugadores y equipos de fútbol según posición, zona y modalidad de juego.", link: "https://onzefutbol.github.io", shot: "images/onze.jpg", pan: 3.1 },
+      { cliente: "Mate", rubro: "App a medida", resultado: "Hub académico con materias, cronograma, apuntes, flashcards y tutor con IA para estudiantes.", link: "https://matestudio.vercel.app", shot: "images/mate.jpg", pan: 1.1 },
+      { cliente: "AFA", rubro: "App a medida", resultado: "Página para mostrar y organizar turnos de fútbol sintético y pádel.", link: "https://afapadel.vercel.app", shot: "images/afa.jpg", pan: 3.0 },
+      { cliente: "Emme Distribuidora", rubro: "Distribuidora / Mayorista", resultado: "Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.", link: "https://emmedistribuidora.vercel.app", shot: "images/emme.jpg", pan: 10.0 },
+      { cliente: "Orbe", rubro: "Tienda de relojes", resultado: "Tienda online de relojes de diseño propio, con ficha de producto detallada, cuotas sin interés y compra directa desde el sitio.", link: "https://orbe.com.ar", shot: "images/orbe.jpg", pan: 9.0 },
+      { cliente: "Fufa Food", rubro: "Restaurante", resultado: "Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan \"Donde el hambre se rinde\" presentes en cada sección.", link: "https://fufafood.vercel.app", shot: "images/fufafood.jpg", pan: 8.4 },
+      { cliente: "Homer", rubro: "Alimento para mascotas", resultado: "Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.", link: "https://homerab.vercel.app", shot: "images/homerab.jpg", pan: 12.2 },
+      { cliente: "Decants Córdoba", rubro: "Perfumería", resultado: "Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.", link: "https://decantscba.vercel.app", shot: "images/decantscba.jpg", pan: 8.9 },
+      { cliente: "SB Estudio", rubro: "Diseño de interiores", resultado: "Portfolio de un estudio de diseño interiorista con proyectos reales, proceso de trabajo y reserva de consulta online.", link: "https://sbestudio.vercel.app", shot: "images/sbestudio.jpg", pan: 9.1 }
     ];
     const servicios = [
       { titulo: "Páginas web", detalle: "Landings claras y rápidas, pensadas para que te contacten desde el celular." },
