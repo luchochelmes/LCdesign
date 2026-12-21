@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-11-11T20:30:14.723Z",
         "reason": "user explicitly requested continuous two-row offset marquee effect, matching homerab.vercel.app reference"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T21:48:02.379Z",
+        "reason": "user confirmed: adopted in full from the user-supplied redesign zip, crudo/bordó is the explicit brand palette"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T21:48:02.542Z",
+        "reason": "user confirmed: part of the supplied redesign's availability pill, genuinely tied to the freelancer's real availability status"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T21:48:02.710Z",
+        "reason": "user confirmed: hero parallax spotlight and pulse glow are part of the user-supplied redesign adopted in full"
       }
     ]
   }
