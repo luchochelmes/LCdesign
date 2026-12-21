@@ -295,7 +295,20 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 }
 @media (max-width:620px){
   body{font-size:16px}
-  .grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  h2{font-size:clamp(28px,8vw,40px)}
+  .hero h1{font-size:clamp(30px,8vw,48px);line-height:1.08}
+  .hero h1 .u{white-space:normal}
+  .work h2,.services h2{font-size:clamp(28px,8vw,40px)}
+  .srow h3{font-size:clamp(22px,7vw,32px)}
+  .contact h2{font-size:clamp(32px,11vw,56px)}
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .thumb{margin:6px 6px 0}
+  .thumb img{aspect-ratio:3/2}
+  .cbody{padding:12px 14px 14px;gap:5px}
+  .card h3{font-size:18px}
+  .card p{font-size:13.5px;line-height:1.45}
+  .tag{font-size:11px;padding:4px 9px}
+  .more{font-size:13.5px;padding-top:4px}
   .hero{padding-top:110px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stat{padding:18px 8px 0 0}.stat+.stat{padding-left:12px}
