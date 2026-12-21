@@ -178,7 +178,8 @@ header.solid{background:rgba(67,9,26,.82);backdrop-filter:blur(14px);-webkit-bac
 .card:hover{box-shadow:0 30px 60px -24px rgba(67,9,26,.45)}
 .card.hide{display:none}
 .thumb{position:relative;margin:10px 10px 0;border-radius:14px;overflow:hidden;background:var(--crudo2)}
-.thumb img{width:100%;aspect-ratio:1000/506;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),filter .6s}
+.thumb img{width:100%;aspect-ratio:1000/600;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),filter .6s}
+.thumb img.contain{object-fit:contain}
 .card:hover .thumb img{transform:scale(1.07)}
 .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(67,9,26,.85),rgba(67,9,26,0) 60%);display:flex;align-items:end;justify-content:end;padding:14px;opacity:0;transition:opacity .45s var(--ease)}
 .veil span{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--bordo);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transform:translateY(14px);transition:transform .45s var(--ease)}
@@ -304,7 +305,7 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   .contact h2{font-size:clamp(32px,11vw,56px)}
   .grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .thumb{margin:6px 6px 0}
-  .thumb img{aspect-ratio:16/9}
+  .thumb img{aspect-ratio:5/3}
   .cbody{padding:12px 14px 14px;gap:5px}
   .card h3{font-size:18px}
   .card p{font-size:13.5px;line-height:1.45}
@@ -512,13 +513,13 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
     {cliente:'Onze', rubro:'App a medida', cat:'app', resultado:'Plataforma que conecta jugadores y equipos de fútbol según posición, zona y modalidad de juego.', link:'https://onzefutbol.github.io', shot:'img/onze.webp'},
     {cliente:'Mate', rubro:'App a medida', cat:'app', resultado:'Hub académico con materias, cronograma, apuntes, flashcards y tutor con IA para estudiantes.', link:'https://matestudio.vercel.app', shot:'img/mate.webp'},
     {cliente:'AFA', rubro:'App a medida', cat:'app', resultado:'Página para mostrar y organizar turnos de fútbol sintético y pádel.', link:'https://afapadel.vercel.app', shot:'img/afa.webp'},
-    {cliente:'Emme Distribuidora', rubro:'Distribuidora / Mayorista', cat:'shop', resultado:'Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.', link:'https://emmedistribuidora.vercel.app', shot:'img/emme.webp'},
+    {cliente:'Emme Distribuidora', rubro:'Distribuidora / Mayorista', cat:'shop', resultado:'Catálogo online con productos y categorías claras para que los clientes mayoristas consulten y hagan sus pedidos más rápido.', link:'https://emmedistribuidora.vercel.app', shot:'img/emme.jpg', tall:1},
     {cliente:'Orbe', rubro:'Tienda de relojes', cat:'shop', resultado:'Tienda online de relojes de diseño propio, con ficha de producto detallada, cuotas sin interés y compra directa desde el sitio.', link:'https://orbe.com.ar', shot:'img/orbe.webp'},
-    {cliente:'Fufa Food', rubro:'Restaurante', cat:'other', resultado:'Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan "Donde el hambre se rinde" presentes en cada sección.', link:'https://fufafood.vercel.app', shot:'img/fufa.webp'},
-    {cliente:'Homer', rubro:'Alimento para mascotas', cat:'shop', resultado:'Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.', link:'https://homerab.vercel.app', shot:'img/homer.webp'},
-    {cliente:'Decants Córdoba', rubro:'Perfumería', cat:'shop', resultado:'Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.', link:'https://decantscba.vercel.app', shot:'img/decants.webp'},
-    {cliente:'SB Estudio', rubro:'Diseño de interiores', cat:'other', resultado:'Portfolio de un estudio de diseño interiorista con proyectos reales, proceso de trabajo y reserva de consulta online.', link:'https://sbestudio.vercel.app', shot:'img/sbestudio.webp'},
-    {cliente:'Obsidiana', rubro:'Terapias holísticas', cat:'other', resultado:'Página para terapias holísticas y vibracionales en Córdoba y online, con reserva de consulta y contacto directo por WhatsApp.', link:'https://obsidianaterapias.vercel.app', shot:'img/obsidiana.webp'}
+    {cliente:'Fufa Food', rubro:'Restaurante', cat:'other', resultado:'Página para un restaurante de Alta Córdoba con menú, ubicación y pedidos por WhatsApp, con la identidad y el slogan "Donde el hambre se rinde" presentes en cada sección.', link:'https://fufafood.vercel.app', shot:'img/fufa.jpg', tall:1},
+    {cliente:'Homer', rubro:'Alimento para mascotas', cat:'shop', resultado:'Tienda online de alimento balanceado para perros y gatos con entrega a domicilio en Córdoba, catálogo filtrable por marca y pedidos directos por WhatsApp.', link:'https://homerab.vercel.app', shot:'img/homer.jpg', tall:1},
+    {cliente:'Decants Córdoba', rubro:'Perfumería', cat:'shop', resultado:'Tienda de decants de perfumes árabes originales con catálogo por aroma, kits de descubrimiento y compra online o coordinación por WhatsApp.', link:'https://decantscba.vercel.app', shot:'img/decants.jpg', tall:1},
+    {cliente:'SB Estudio', rubro:'Diseño de interiores', cat:'other', resultado:'Portfolio de un estudio de diseño interiorista con proyectos reales, proceso de trabajo y reserva de consulta online.', link:'https://sbestudio.vercel.app', shot:'img/sbestudio.jpg', tall:1},
+    {cliente:'Obsidiana', rubro:'Terapias holísticas', cat:'other', resultado:'Página para terapias holísticas y vibracionales en Córdoba y online, con reserva de consulta y contacto directo por WhatsApp.', link:'https://obsidianaterapias.vercel.app', shot:'img/obsidiana.jpg', tall:1}
   ];
   const services = [
     {titulo:'Páginas web', detalle:'Landings claras y rápidas, pensadas para que te contacten desde el celular.'},
@@ -545,7 +546,7 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   const grid = document.getElementById('grid');
   grid.innerHTML = projects.map(p => `
     <a class="card" data-r href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(p.cliente)}: ver sitio">
-      <div class="thumb"><img src="${esc(p.shot)}" alt="${esc(p.cliente)}" width="1000" height="506" loading="lazy"><div class="veil"><span>Ver sitio ↗</span></div></div>
+      <div class="thumb"><img src="${esc(p.shot)}" alt="${esc(p.cliente)}" class="${p.tall?'':'contain'}" width="1000" height="600" loading="lazy"><div class="veil"><span>Ver sitio ↗</span></div></div>
       <div class="cbody">
         <div class="ctop"><h3>${esc(p.cliente)}</h3><span class="tag">${esc(p.rubro)}</span></div>
         <p>${esc(p.resultado)}</p>
