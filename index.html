@@ -131,7 +131,7 @@ header.solid{background:rgba(67,9,26,.82);backdrop-filter:blur(14px);-webkit-bac
 .stat{padding:22px 18px 0 0}
 .stat+.stat{padding-left:22px;border-left:1px solid rgba(241,232,216,.22)}
 .stat b{display:block;font-family:var(--display);font-size:clamp(30px,4vw,52px);font-weight:400;letter-spacing:-.015em;color:var(--lima);line-height:1.1;font-variant-numeric:lining-nums}
-.stat span{font-size:15px;color:rgba(241,232,216,.75)}
+.stat>span{font-size:15px;color:rgba(241,232,216,.75)}
 
 /* stack de capturas */
 .stage{position:relative;perspective:1400px;aspect-ratio:1/1.02}
@@ -179,7 +179,7 @@ header.solid{background:rgba(67,9,26,.82);backdrop-filter:blur(14px);-webkit-bac
 .card.hide{display:none}
 .thumb{position:relative;margin:10px 10px 0;border-radius:14px;overflow:hidden;background:var(--crudo2)}
 .thumb img{width:100%;aspect-ratio:1000/600;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),filter .6s}
-.thumb img.contain{object-fit:contain}
+.thumb img.contain{object-fit:contain;object-position:center}
 .card:hover .thumb img{transform:scale(1.07)}
 .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(67,9,26,.85),rgba(67,9,26,0) 60%);display:flex;align-items:end;justify-content:end;padding:14px;opacity:0;transition:opacity .45s var(--ease)}
 .veil span{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--bordo);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transform:translateY(14px);transition:transform .45s var(--ease)}
@@ -315,7 +315,7 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stat{padding:18px 8px 0 0}.stat+.stat{padding-left:12px}
   .stat b{font-size:22px;white-space:nowrap}
-  .stat span{font-size:12px;display:block;line-height:1.35;margin-top:4px}
+  .stat>span{font-size:12px;display:block;line-height:1.35;margin-top:4px}
   .badge{width:96px;height:96px;right:0}
   .badge b{width:36px;height:36px;font-size:18px}
   .ctas .btn{flex:1 1 100%}
