@@ -108,51 +108,34 @@ header.solid{background:rgba(67,9,26,.95);backdrop-filter:blur(14px);-webkit-bac
 .mclose{position:absolute;top:14px;right:16px;font-size:40px;line-height:1;background:none;border:0;cursor:pointer;width:56px;height:56px}
 
 /* hero */
-.hero{position:relative;background:var(--bordo);color:var(--crudo);overflow:hidden;padding:130px 0 60px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero{position:relative;background:var(--bordo);color:var(--crudo);overflow:hidden;padding:clamp(94px,13svh,124px) 0 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .spot{position:absolute;width:760px;height:760px;border-radius:50%;left:0;top:0;pointer-events:none;background:radial-gradient(circle,rgba(176,52,82,.55),transparent 62%);transform:translate(-50%,-50%);transition:opacity .5s}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero-in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,4svh,44px)}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(241,232,216,.3);border-radius:999px;font-size:14px;color:rgba(241,232,216,.9)}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 rgba(212,242,74,.7);animation:ping 2s infinite}
+.pill i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 rgba(212,242,74,.7);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(212,242,74,0)}100%{box-shadow:0 0 0 0 rgba(212,242,74,0)}}
-.hero h1{font-size:clamp(40px,5.6vw,84px);margin:26px 0 24px;line-height:1.15}
+.hero h1{font-size:clamp(42px,min(7.4vw,11.5svh),112px);margin:clamp(14px,2.4svh,26px) 0 0;line-height:1.08;letter-spacing:-.025em;hyphens:none;-webkit-hyphens:none}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em}
 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
 .ready .w>span{transform:none}
-.hero h1 .u{position:relative;white-space:nowrap}
-.hero h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.3em;overflow:visible}
-.hero h1 .u path{fill:none;stroke:var(--lima);stroke-width:6;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.2s var(--ease) 1.1s}
-.ready .hero h1 .u path{stroke-dashoffset:0}
-.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:rgba(241,232,216,.82);margin:0 0 34px}
+.para{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.1em}
+.para>span{position:relative;display:inline-block;color:var(--lima);transition:transform .45s var(--ease),opacity .3s}
+.para.sale>span{transform:translateY(-105%);opacity:0}
+.para.entra>span{transform:translateY(105%);opacity:0;transition:none}
+.hero-pie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:rgba(241,232,216,.82);margin:0}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .fade-up{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .ready .fade-up{opacity:1;transform:none}
 .d1{transition-delay:.55s}.d2{transition-delay:.7s}.d3{transition-delay:.85s}.d4{transition-delay:1s}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid rgba(241,232,216,.22)}
-.stat{padding:22px 18px 0 0}
-.stat+.stat{padding-left:22px;border-left:1px solid rgba(241,232,216,.22)}
-.stat b{display:block;font-family:var(--display);font-size:clamp(30px,4vw,52px);font-weight:400;letter-spacing:-.015em;color:var(--lima);line-height:1.1;font-variant-numeric:lining-nums}
-.stat>span{font-size:15px;color:rgba(241,232,216,.75)}
-
-/* stack de capturas */
-.stage{position:relative;perspective:1400px;aspect-ratio:1/1.02}
-.stack{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
-.shot{position:absolute;left:4%;top:20%;width:88%;border-radius:16px;overflow:hidden;background:#1b0509;box-shadow:0 40px 80px -20px rgba(20,0,6,.7),0 0 0 1px rgba(241,232,216,.12);transition:transform 1s var(--ease),opacity .8s var(--ease)}
-.shot .bar{display:flex;gap:6px;align-items:center;height:28px;padding:0 12px;background:#2a0811}
-.shot .bar i{width:9px;height:9px;border-radius:50%;background:rgba(241,232,216,.25)}
-.shot .bar em{margin-left:10px;font-style:normal;font-size:11px;color:rgba(241,232,216,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot img{width:100%;aspect-ratio:1000/506;object-fit:cover;object-position:top}
-.p0{transform:translate3d(0,0,60px) rotate(-3deg);z-index:3;opacity:1}
-.p1{transform:translate3d(7%,-13%,0) rotate(3deg) scale(.92);z-index:2;opacity:.9}
-.p2{transform:translate3d(14%,-26%,-60px) rotate(8deg) scale(.84);z-index:1;opacity:.7}
-.out{transform:translate3d(-40%,25%,120px) rotate(-16deg) scale(.95);z-index:4;opacity:0}
-.p2h{transform:translate3d(14%,-26%,-60px) rotate(8deg) scale(.84);z-index:0;opacity:0;transition:none}
-.badge{position:absolute;right:-2%;bottom:2%;width:132px;height:132px;z-index:5;color:var(--crudo)}
-.badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
-.badge text{font:500 12.5px var(--display);letter-spacing:.5px;fill:currentColor}
-.badge b{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:var(--lima);display:grid;place-items:center;color:var(--bordo);font-size:22px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.caption{position:absolute;left:4%;bottom:0;z-index:5;font-size:14px;color:rgba(241,232,216,.75)}
-.caption b{color:var(--crudo)}
+/* portadas: la activa se abre y coincide con el rubro del título */
+.aba{--h:clamp(190px,37svh,420px);display:flex;gap:10px;height:var(--h)}
+.aba a{position:relative;flex:1 1 0;overflow:hidden;border-radius:14px 14px 0 0;background:var(--bordo3);transition:flex .8s var(--ease)}
+.aba a.act{flex:0 0 calc(var(--h)*1.72)}
+.aba img{position:absolute;top:0;left:50%;height:100%;width:calc(var(--h)*1.72);max-width:none;object-fit:cover;object-position:top;transform:translateX(-50%)}
+.aba a::after{content:"";position:absolute;inset:0;background:var(--bordo3);opacity:.5;transition:opacity .5s}
+.aba a.act::after{opacity:0}
+.aba a:focus-visible{outline-offset:-5px;border-radius:14px 14px 0 0}
 
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -212,12 +195,50 @@ header.solid{background:rgba(67,9,26,.95);backdrop-filter:blur(14px);-webkit-bac
 /* servicios */
 .services{position:relative;background:var(--bordo);color:var(--crudo);padding:clamp(90px,12vw,150px) 0;overflow:hidden}
 .services h2{margin-bottom:46px}
-.srow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px;gap:30px;align-items:center;padding:30px 20px;border-top:1px solid rgba(241,232,216,.2);isolation:isolate;transition:color .45s var(--ease),padding .45s var(--ease)}
-.srow:last-of-type{border-bottom:1px solid rgba(241,232,216,.2)}
-.srow::before{content:"";position:absolute;inset:0;background:var(--lima);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1;border-radius:4px}
-.srow h3{font-size:clamp(30px,4.4vw,60px);font-weight:400}
-.srow p{margin:0;color:rgba(241,232,216,.8);font-size:17px;transition:color .45s}
-.srow .arr{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(241,232,216,.4);display:grid;place-items:center;font-size:22px;transition:transform .5s var(--ease),border-color .45s,background .45s}
+.sv{border-top:1px solid rgba(241,232,216,.22)}
+.sv:last-child{border-bottom:1px solid rgba(241,232,216,.22)}
+.sv h3{font-size:clamp(30px,4.6vw,64px);font-weight:400;line-height:1.1;hyphens:none;-webkit-hyphens:none}
+.sv h3 button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:24px 0;background:none;border:0;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:color .3s}
+.sv.abre h3 button{color:var(--lima)}
+.sv h3 i{flex:none;position:relative;width:28px;height:28px}
+.sv h3 i::before,.sv h3 i::after{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:currentColor;transition:transform .5s var(--ease)}
+.sv h3 i::after{transform:rotate(90deg)}
+.sv.abre h3 i::after{transform:none}
+.sv-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.sv.abre .sv-c{grid-template-rows:1fr}
+.sv-c>div{overflow:hidden}
+.sv-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;padding:8px 0 44px}
+.sv-t{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.sv-t p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:32em}
+.sv-t ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:rgba(241,232,216,.85)}
+.sv-t li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start}
+.sv-t li svg{width:18px;height:18px;margin-top:5px;color:var(--lima)}
+.sv-t .ej{font-size:16px;color:rgba(241,232,216,.8)}
+.sv-t .ej a{color:var(--crudo);font-weight:500;text-underline-offset:4px}
+.demo{min-height:340px;border-radius:18px;background:var(--bordo3);overflow:hidden;display:grid;color:var(--ink)}
+.d-ven{position:relative;min-height:340px}
+.d-ven img{position:absolute;width:78%;height:auto;border-radius:10px;box-shadow:0 24px 50px rgba(20,0,6,.55)}
+.d-ven img:first-child{left:5%;top:8%}
+.d-ven img:last-child{right:5%;bottom:8%}
+.d-ven.una img{width:auto;height:auto;left:8%;top:12%;right:auto;bottom:auto;min-width:138%}
+.d-tur{align-self:center;justify-self:center;width:min(400px,100% - 32px);margin:24px 0;padding:22px;border-radius:16px;background:var(--crudo);display:grid;gap:14px}
+.d-tur p{margin:0;font-size:15px;line-height:1.4}
+.d-tur .tit{font-weight:700;font-size:17px}
+.d-tur .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.d-tur button{min-height:46px;padding:4px;border-radius:10px;border:1.5px solid rgba(94,18,36,.25);background:none;font-size:15px;font-weight:500;line-height:1.2;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.d-tur button:hover:not(:disabled){border-color:var(--bordo)}
+.d-tur button[aria-pressed=true]{background:var(--bordo);border-color:var(--bordo);color:var(--crudo)}
+.d-tur button:disabled{color:rgba(42,10,18,.4);text-decoration:line-through;cursor:default;border-color:rgba(94,18,36,.1)}
+.d-tur :focus-visible{outline-color:var(--bordo)}
+.d-tur .res{min-height:62px;display:grid;align-items:center;padding:10px 14px;border-radius:10px;background:var(--crudo2)}
+.d-tur .res.ok{background:var(--lima)}
+.d-mar{grid-template:2fr 1fr/2fr 1fr 1fr;min-height:340px;font-family:var(--display);color:var(--bordo)}
+.d-mar>*{display:grid;place-items:center;padding:16px}
+.d-mar .a{grid-column:1/3;background:var(--crudo);font-size:clamp(28px,3.4vw,46px);font-weight:500;letter-spacing:-.015em}
+.d-mar .b{background:var(--lima);font-size:clamp(44px,5vw,72px);letter-spacing:-.04em}
+.d-mar .c{background:var(--bordo);color:var(--crudo);font-size:22px}
+.d-mar .d{background:var(--crudo2);font:500 16px "DM Sans",sans-serif}
+.d-mar .e{background:var(--bordo2);color:var(--lima);font-size:34px}
 .note{margin:36px 0 0;font-size:18px;color:rgba(241,232,216,.85)}
 .note a{color:var(--lima);font-weight:700}
 
@@ -241,24 +262,29 @@ header.solid{background:rgba(67,9,26,.95);backdrop-filter:blur(14px);-webkit-bac
 .who span{font-size:14px;color:var(--muted)}
 
 /* contacto */
-.contact{position:relative;background:var(--bordo3);color:var(--crudo);padding:clamp(100px,13vw,170px) 0 40px;overflow:hidden}
-.contact h2{font-size:clamp(44px,10vw,150px);line-height:1.05}
-.contact h2 .o{color:transparent;-webkit-text-stroke:2px var(--crudo)}
-.contact .lead{margin:30px 0 40px;max-width:30em}
-.cgrid{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.direct{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-size:16px;color:rgba(241,232,216,.8)}
-.direct a{text-decoration:none;font-weight:700;color:var(--crudo);border-bottom:1.5px solid rgba(212,242,74,.6)}
-.direct a:hover{color:var(--lima)}
-footer{margin-top:clamp(80px,10vw,130px);padding-top:26px;border-top:1px solid rgba(241,232,216,.18);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;font-size:14px;color:rgba(241,232,216,.7)}
+.contact{position:relative;background:var(--lima);color:var(--bordo3);padding:clamp(80px,10vw,140px) 0 32px;overflow:hidden}
+.contact :focus-visible{outline-color:var(--bordo)}
+.contact h2{font-size:clamp(24px,2.4vw,34px);font-weight:500}
+.frase{font-family:var(--display);font-size:clamp(34px,6.2vw,92px);line-height:1.22;letter-spacing:-.025em;margin:clamp(20px,3vw,36px) 0 clamp(32px,4vw,52px);hyphens:none;-webkit-hyphens:none}
+.frase select{appearance:none;-webkit-appearance:none;font:inherit;letter-spacing:inherit;color:var(--bordo);max-width:100%;height:1.2em;line-height:1.2;padding:0 .62em 0 0;margin:0;border:0;border-bottom:3px solid var(--bordo);border-radius:0;cursor:pointer;text-overflow:ellipsis;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E1224' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m5 9 7 7 7-7'/></svg>") no-repeat right center/.5em}
+.frase select:hover{background-color:rgba(94,18,36,.08)}
+.frase option{font:16px "DM Sans",sans-serif;letter-spacing:0;color:var(--ink);background:#fff}
+.mide{position:absolute;visibility:hidden;white-space:pre;font-family:var(--display);letter-spacing:-.025em}
+.cgrid{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
+.btn-bordo{background:var(--bordo);color:var(--crudo);min-height:66px;padding:0 36px;font-size:19px}
+.btn-bordo:hover{background:var(--bordo3)}
+.cgrid p{margin:0;max-width:30em}
+.cgrid p a{font-weight:700;text-underline-offset:4px}
+footer{margin-top:clamp(80px,10vw,130px);padding-top:26px;border-top:1px solid rgba(67,9,26,.25);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer button{background:none;border:0;padding:8px 0;cursor:pointer;color:rgba(241,232,216,.85);text-decoration:underline;text-underline-offset:3px;font-size:14px}
-footer button:hover{color:var(--lima)}
+footer button{background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+footer button:hover{color:var(--bordo2)}
 
 /* reveal al scroll */
 [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 [data-r].in{opacity:1;transform:none}
 .no-js [data-r]{opacity:1;transform:none}
-.srow.in{transition:color .45s var(--ease),padding .45s var(--ease),opacity 1s var(--ease),transform 1s var(--ease)}
+
 
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid var(--bordo);pointer-events:none;z-index:90;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s,opacity .3s;opacity:0;mix-blend-mode:normal}
@@ -288,18 +314,12 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 .opt input{width:22px;height:22px;accent-color:var(--bordo)}
 
 /* responsive */
-@media (hover:hover) and (pointer:fine){
-  .srow:hover{color:var(--bordo);padding-inline:34px}
-  .srow:hover::before{transform:scaleY(1)}
-  .srow:hover p{color:var(--bordo)}
-  .srow:hover .arr{transform:rotate(-45deg);border-color:var(--bordo);background:var(--bordo);color:var(--lima)}
-}
-@media (max-width:1020px){
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .stage{max-width:560px;width:100%;margin:10px auto 0;aspect-ratio:1/.82}
-  .shot{top:26%}
-}
 @media (max-width:860px){
+  .hero-pie{grid-template-columns:minmax(0,1fr)}
+  .aba{--h:calc((100vw - 40px)/1.72);position:relative;display:block}
+  .aba a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+  .aba a.act{opacity:1;visibility:visible}
+  .sv-g{grid-template-columns:minmax(0,1fr);padding-bottom:32px}
   .proy-in{grid-template-columns:minmax(0,1fr);align-content:center;gap:26px;padding:74px 20px 0}
   .vent{order:-1}.vent:hover{transform:translateX(var(--x,0))}
   .proy-txt{gap:12px}.proy ul,.puntos,.prev{display:none}
@@ -318,34 +338,21 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   .links{display:none}.burger{display:block}
   .about-grid{grid-template-columns:minmax(0,1fr)}
   .about h2{position:static}
-  .srow{grid-template-columns:minmax(0,1fr) 48px;gap:10px 20px;padding:24px 4px}
-  .srow p{grid-column:1/-1;grid-row:2}
-  .srow .arr{width:48px;height:48px}
 }
 @media (max-width:620px){
   body{font-size:16px}
   h2{font-size:clamp(28px,8vw,40px)}
-  .hero h1{font-size:clamp(30px,8vw,48px);line-height:1.2}
-  .hero h1 .u{white-space:normal}
   .work h2,.services h2{font-size:clamp(28px,8vw,40px)}
   .about h2{font-size:clamp(24px,7vw,30px)}
-  .srow h3{font-size:clamp(22px,7vw,32px)}
-  .contact h2{font-size:clamp(32px,11vw,56px)}
-  .hero{padding-top:110px}
-  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .stat{padding:18px 8px 0 0}.stat+.stat{padding-left:12px}
-  .stat b{font-size:22px;white-space:nowrap}
-  .stat>span{font-size:12px;display:block;line-height:1.35;margin-top:4px}
-  .badge{width:96px;height:96px;right:0}
-  .badge b{width:36px;height:36px;font-size:18px}
+  .sv h3 button{padding:18px 0}
+  .demo,.d-ven,.d-mar{min-height:260px}
+  .btn-bordo{width:100%;padding:0 20px;font-size:18px}
   .ctas .btn{flex:1 1 100%}
-  .contact h2 .o{-webkit-text-stroke-width:1.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .w>span,.fade-up,[data-r]{transform:none!important;opacity:1!important}
-  .hero h1 .u path{stroke-dashoffset:0}
   .fill .wd{opacity:1}
   .lane .track{width:auto;flex-wrap:nowrap;overflow-x:auto;padding:0 20px}
   .lane{mask-image:none;-webkit-mask-image:none;overflow-x:auto}
@@ -380,33 +387,22 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 <section class="hero" id="top">
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+  <div class="wrap hero-in">
     <div>
       <span class="pill fade-up"><i></i>Córdoba, Argentina — disponible para nuevos proyectos</span>
-      <h1 aria-label="Diseño y desarrollo páginas web para negocios locales.">
-        <span class="w"><span style="transition-delay:.05s">Diseño</span></span> <span class="w"><span style="transition-delay:.12s">y</span></span> <span class="w"><span style="transition-delay:.19s">desarrollo</span></span> <span class="w"><span style="transition-delay:.26s">páginas</span></span> <span class="w"><span style="transition-delay:.33s">web</span></span> <span class="w"><span style="transition-delay:.4s">para</span></span> <span class="w"><span style="transition-delay:.47s">negocios</span></span> <span class="u"><span class="w"><span style="transition-delay:.54s">locales.</span></span><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 80 4, 200 4, 297 12"/></svg></span>
+      <h1 aria-label="Diseño páginas web para negocios locales.">
+        <span class="w"><span style="transition-delay:.05s">Diseño</span></span> <span class="w"><span style="transition-delay:.12s">páginas</span></span> <span class="w"><span style="transition-delay:.19s">web</span></span> <span class="w"><span style="transition-delay:.26s">para</span></span>
+        <span class="para" id="para" aria-hidden="true"><span>negocios locales.</span></span>
       </h1>
-      <p class="lead fade-up d1">Sitios, sistemas de turnos y apps a medida para todo tipo de sitios web que quieren verse en serio.</p>
-      <div class="ctas fade-up d2">
-        <a class="btn btn-lima mag" href="https://wa.me/5493516598378?text=Hola!%20Vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">Escribime por WhatsApp
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <div class="hero-pie fade-up d1">
+      <p class="lead">Webs, tiendas y sistemas de turnos para negocios locales. Una web simple queda online en 7 días, y hablás siempre conmigo.</p>
+      <div class="ctas">
+        <a class="btn btn-lima mag" href="#contacto">Contame tu proyecto</a>
         <a class="btn btn-ghost mag" href="#trabajos">Ver trabajos</a>
       </div>
-      <div class="stats fade-up d3">
-        <div class="stat"><b data-count="14">14</b><span>proyectos entregados</span></div>
-        <div class="stat"><b><span data-count="7">7</span> días</b><span>una web simple, online</span></div>
-        <div class="stat"><b>1 a 1</b><span>hablás siempre conmigo</span></div>
-      </div>
     </div>
-
-    <div class="stage fade-up d2" id="stage" aria-hidden="true">
-      <div class="stack" id="stack"></div>
-      <div class="badge">
-        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#circ">DISPONIBLE PARA NUEVOS PROYECTOS · CÓRDOBA · </textPath></text></svg>
-        <b>↗</b>
-      </div>
-      <div class="caption" id="caption"></div>
-    </div>
+    <div class="aba fade-up d2" id="aba"></div>
   </div>
 </section>
 
@@ -435,8 +431,8 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <h2 data-r>En qué te puedo ayudar.</h2>
-    <div id="srows"></div>
-    <p class="note" data-r>Cada proyecto es distinto — <a href="https://wa.me/5493516598378?text=Hola!%20Vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">escribime</a> y te paso un presupuesto a medida.</p>
+    <div id="srows" data-r></div>
+    <p class="note" data-r>Cada proyecto es distinto. <a href="#contacto">Contame el tuyo</a> y te paso un presupuesto a medida.</p>
   </div>
 </section>
 
@@ -450,18 +446,14 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 </section>
 
 <section class="contact" id="contacto">
-  <div class="grain" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
-    <h2 data-r>Contame<br><span class="o">qué</span> necesitás.</h2>
-    <p class="lead" data-r>Respondo el mismo día. Un mensaje corto con tu negocio y qué te gustaría es suficiente para arrancar.</p>
+    <h2 data-r>Contame qué necesitás.</h2>
+    <p class="frase" data-r>Hola Luciano, tengo <select id="fTengo" aria-label="Qué tipo de negocio tenés"></select> y necesito <select id="fNecesito" aria-label="Qué necesitás"></select></p>
+    <span class="mide" id="mide" aria-hidden="true"></span>
     <div class="cgrid" data-r>
-      <a class="btn btn-lima mag" href="mailto:lchelmes1011@gmail.com?subject=Consulta%20desde%20el%20portfolio">Contactame
+      <a class="btn btn-bordo mag" id="fEnviar" href="https://wa.me/5493516598378?text=Hola!%20Vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">Mandar por WhatsApp
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="btn btn-ghost mag" href="https://wa.me/5493516598378?text=Hola!%20Vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-    <div class="direct" data-r>
-      <span>WhatsApp: <a href="https://wa.me/5493516598378?text=Hola!%20Vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">+54 9 351 659 8378</a></span>
-      <span>Mail: <a href="mailto:lchelmes1011@gmail.com?subject=Consulta%20desde%20el%20portfolio">lchelmes1011@gmail.com</a></span>
+      <p>El mensaje se abre escrito, listo para enviar. Respondo el mismo día. Si preferís mail: <a id="fMail" href="mailto:lchelmes1011@gmail.com?subject=Consulta%20desde%20el%20portfolio">lchelmes1011@gmail.com</a></p>
     </div>
     <footer>
       <span>© 2026 Luciano Chelmes · Córdoba, Argentina</span>
@@ -547,19 +539,21 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   // Destacados, en orden. "cliente" tiene que coincidir con un proyecto de la lista de arriba;
   // los que no están acá aparecen solos en "Más proyectos". bg y fg salen de la marca del cliente.
   const destacados = [
-    {cliente:'Orbe', shot:'img/destacados/orbe.webp', alto:828, bg:'#101012', fg:'#F4F0E6', oscuro:true, texto:'Tienda online de relojes de diseño propio, para comprar directo desde el sitio.', puntos:['Ficha de producto detallada','Cuotas sin interés','Precio por transferencia']},
-    {cliente:'Fufa Food', shot:'img/destacados/fufa.webp', alto:798, bg:'#FFD400', fg:'#14110A', texto:'La carta completa de un local de Alta Córdoba, con pedidos que llegan por WhatsApp.', puntos:['Carta con carrito','Zonas de delivery','Reserva del local para eventos']},
-    {cliente:'Tossi Barbería', shot:'img/destacados/tossi.webp', alto:833, bg:'#6A1426', fg:'#FBF6EE', oscuro:true, texto:'Los clientes eligen barbero, día y hora. La agenda se maneja desde un panel.', puntos:['Turnos online por barbero','Precios claros','Panel de administración']},
-    {cliente:'SB Estudio', shot:'img/destacados/sb.webp', alto:797, bg:'#5A6038', fg:'#F6EFE2', oscuro:true, texto:'Portfolio de una interiorista, con sus proyectos, su forma de trabajar y la reserva de consulta.', puntos:['Proyectos por categoría','Comparador antes y después','Reserva de consulta']},
-    {cliente:'Homer', shot:'img/destacados/homer.webp', alto:802, bg:'#E8643F', fg:'#1A1512', texto:'Tienda de alimento para perros y gatos con entrega a domicilio en Córdoba.', puntos:['Catálogo filtrable por marca','Calculadora de ración','Costo de envío por zona']},
-    {cliente:'Obsidiana', shot:'img/destacados/obsidiana.webp', alto:802, bg:'#C793BF', fg:'#35102F', texto:'El espacio online de una terapeuta de Alta Córdoba, para conocerla y reservar un encuentro.', puntos:['Reserva guiada paso a paso','Sesiones presenciales y online','Contacto por WhatsApp']}
+    {cliente:'Orbe', para:'tiendas', shot:'img/destacados/orbe.webp', alto:828, bg:'#101012', fg:'#F4F0E6', oscuro:true, texto:'Tienda online de relojes de diseño propio, para comprar directo desde el sitio.', puntos:['Ficha de producto detallada','Cuotas sin interés','Precio por transferencia']},
+    {cliente:'Fufa Food', para:'restaurantes', shot:'img/destacados/fufa.webp', alto:798, bg:'#FFD400', fg:'#14110A', texto:'La carta completa de un local de Alta Córdoba, con pedidos que llegan por WhatsApp.', puntos:['Carta con carrito','Zonas de delivery','Reserva del local para eventos']},
+    {cliente:'Tossi Barbería', para:'barberías', shot:'img/destacados/tossi.webp', alto:833, bg:'#6A1426', fg:'#FBF6EE', oscuro:true, texto:'Los clientes eligen barbero, día y hora. La agenda se maneja desde un panel.', puntos:['Turnos online por barbero','Precios claros','Panel de administración']},
+    {cliente:'SB Estudio', para:'interioristas', shot:'img/destacados/sb.webp', alto:797, bg:'#5A6038', fg:'#F6EFE2', oscuro:true, texto:'Portfolio de una interiorista, con sus proyectos, su forma de trabajar y la reserva de consulta.', puntos:['Proyectos por categoría','Comparador antes y después','Reserva de consulta']},
+    {cliente:'Homer', para:'pet shops', shot:'img/destacados/homer.webp', alto:802, bg:'#E8643F', fg:'#1A1512', texto:'Tienda de alimento para perros y gatos con entrega a domicilio en Córdoba.', puntos:['Catálogo filtrable por marca','Calculadora de ración','Costo de envío por zona']},
+    {cliente:'Obsidiana', para:'terapeutas', shot:'img/destacados/obsidiana.webp', alto:802, bg:'#C793BF', fg:'#35102F', texto:'El espacio online de una terapeuta de Alta Córdoba, para conocerla y reservar un encuentro.', puntos:['Reserva guiada paso a paso','Sesiones presenciales y online','Contacto por WhatsApp']}
   ].map(d => ({...projects.find(p => p.cliente === d.cliente), ...d}));
   const otros = projects.filter(p => !destacados.some(d => d.cliente === p.cliente));
+  // "pide" es la opción que queda elegida en el mensaje del final al tocar "Quiero esto".
   const services = [
-    {titulo:'Páginas web', detalle:'Landings claras y rápidas, pensadas para que te contacten desde el celular.'},
-    {titulo:'Sistemas de turnos', detalle:'Tus clientes reservan online y vos ves la agenda ordenada, sin mensajes cruzados.'},
-    {titulo:'Apps a medida', detalle:'Herramientas hechas para cómo trabaja tu negocio, no al revés.'},
-    {titulo:'Logo y branding', detalle:'Identidad visual completa: logo, colores y uso en redes y cartelería.'}
+    {titulo:'Páginas web', pide:'una página web', detalle:'Para que te encuentren, entiendan qué hacés y te escriban, aunque todavía no te conozcan.', incluye:['Diseño propio, con la identidad de tu negocio','Cómoda para usar desde el celular','Botón directo a tu WhatsApp'], ejemplos:['SB Estudio','Obsidiana'], demo:'web'},
+    {titulo:'Tiendas online', pide:'una tienda online', detalle:'Tus productos ordenados, con precio y fotos, para no pasar la lista por mensaje cada vez.', incluye:['Catálogo por categorías o marcas','Carrito o pedido directo por WhatsApp','Ficha para cada producto'], ejemplos:['Orbe','Homer','Decants Córdoba'], demo:'tienda'},
+    {titulo:'Sistemas de turnos', pide:'un sistema de turnos', detalle:'Tus clientes reservan solos y vos ves la agenda ordenada, sin mensajes cruzados.', incluye:['Eligen profesional, día y horario','Los horarios ocupados no se ofrecen','Panel para manejar la agenda'], ejemplos:['Tossi Barbería','QCortesano','LBestudio'], demo:'turnos'},
+    {titulo:'Apps a medida', pide:'una app a medida', detalle:'Cuando lo que necesitás no existe armado: una herramienta hecha para cómo trabajás vos.', incluye:['Arranca por lo que más te sirve','Se usa desde el navegador','Crece a medida que la usás'], ejemplos:['Mate','AFA'], demo:'app'},
+    {titulo:'Logo y branding', pide:'un logo', detalle:'Una identidad que se reconozca igual en tu Instagram, en tu web y en la puerta del local.', incluye:['Logo','Paleta de colores','Uso en redes y cartelería'], ejemplos:[], demo:'marca'}
   ];
   const reviews = [
     {texto:'Antes perdía horas del día contestando mensajes para coordinar turnos. Ahora los clientes eligen barbero y horario solos desde el celular, y yo me enfoco en cortar. Cambió totalmente la organización del local.', nombre:'Valentín', negocio:'QCortesano'},
@@ -627,9 +621,83 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   filas.forEach((f, i) => { f.addEventListener('pointerenter', () => verFila(i)); f.addEventListener('focus', () => verFila(i)); });
   verFila(0);
 
-  // Servicios
-  document.getElementById('srows').innerHTML = services.map(s => `
-    <div class="srow" data-r><h3>${esc(s.titulo)}</h3><p>${esc(s.detalle)}</p><a class="arr" href="${WA}" target="_blank" rel="noopener" aria-label="Consultar por ${esc(s.titulo)}">→</a></div>`).join('');
+  // Servicios: acordeón, cada uno con una muestra
+  const srows = document.getElementById('srows');
+  const demos = {
+    web:'<div class="d-ven"><img src="img/destacados/obsidiana.webp" alt="" loading="lazy"><img src="img/destacados/sb.webp" alt="" loading="lazy"></div>',
+    tienda:'<div class="d-ven"><img src="img/destacados/homer.webp" alt="" loading="lazy"><img src="img/destacados/orbe.webp" alt="" loading="lazy"></div>',
+    turnos:'<div class="d-tur" id="turnero"></div>',
+    app:'<div class="d-ven una"><img src="img/mate.webp" alt="" loading="lazy"></div>',
+    marca:'<div class="demo d-mar" aria-hidden="true"><div class="a">Luciano Chelmes.</div><div class="b">Lc.</div><div class="c">Newsreader</div><div class="d">DM Sans</div><div class="e">Aa</div></div>'
+  };
+  const tilde = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  srows.innerHTML = services.map((v, i) => {
+    const ej = v.ejemplos.map(n => projects.find(p => p.cliente === n)).map(p => `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.cliente)}</a>`);
+    return `<div class="sv">
+      <h3><button type="button" id="svb${i}" aria-expanded="false" aria-controls="svc${i}">${esc(v.titulo)}<i aria-hidden="true"></i></button></h3>
+      <div class="sv-c" id="svc${i}" role="region" aria-labelledby="svb${i}"><div><div class="sv-g">
+        <div class="sv-t">
+          <p>${esc(v.detalle)}</p>
+          <ul>${v.incluye.map(x => `<li>${tilde}<span>${esc(x)}</span></li>`).join('')}</ul>
+          ${ej.length ? `<p class="ej">Miralo funcionando: ${ej.join(', ')}</p>` : ''}
+          <a class="btn btn-lima" href="#contacto" data-pide="${esc(v.pide)}">Quiero esto</a>
+        </div>
+        ${v.demo === 'marca' ? demos.marca : `<div class="demo">${demos[v.demo]}</div>`}
+      </div></div></div>
+    </div>`;
+  }).join('');
+  const svs = [...srows.children];
+  const abrir = k => svs.forEach((el, i) => {
+    const si = i === k;
+    el.classList.toggle('abre', si);
+    el.querySelector('h3 button').setAttribute('aria-expanded', si);
+    el.querySelector('.sv-c').inert = !si;
+  });
+  svs.forEach((el, i) => el.querySelector('h3 button').addEventListener('click', () => abrir(el.classList.contains('abre') ? -1 : i)));
+  abrir(0);
+
+  // Turnero de muestra: los días son los próximos, sin domingos
+  {
+    const t = document.getElementById('turnero'), dias = [], d = new Date();
+    while (dias.length < 4) { d.setDate(d.getDate() + 1); if (d.getDay()) dias.push(new Date(d)); }
+    const nom = (x, l) => x.toLocaleDateString('es-AR', {weekday:l}).replace('.', '');
+    const horas = ['10:00','11:30','16:00','17:00','17:30','18:00','19:00','19:30'], ocup = [[1,4],[0,3,6],[2,5],[1,2,7]];
+    let dia = 0, hora = -1;
+    t.innerHTML = `<p class="tit">Probalo: así reserva tu cliente</p>
+      <div class="fila" role="group" aria-label="Día">${dias.map(x => `<button type="button">${nom(x,'short')}<br>${x.getDate()}</button>`).join('')}</div>
+      <div class="fila" role="group" aria-label="Horario">${horas.map(h => `<button type="button">${h}</button>`).join('')}</div>
+      <p class="res" role="status"></p>`;
+    const [fd, fh] = t.querySelectorAll('.fila'), res = t.querySelector('.res');
+    const ver = () => {
+      [...fd.children].forEach((b, i) => b.setAttribute('aria-pressed', i === dia));
+      [...fh.children].forEach((b, i) => { b.disabled = ocup[dia].includes(i); b.setAttribute('aria-pressed', i === hora); });
+      res.classList.toggle('ok', hora >= 0);
+      res.textContent = hora < 0 ? 'Elegí un horario. Los tachados ya están ocupados.' : `Turno para el ${nom(dias[dia],'long')} ${dias[dia].getDate()} a las ${horas[hora]}. A vos te aparece en la agenda.`;
+    };
+    fd.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dia = [...fd.children].indexOf(b); hora = -1; ver(); } });
+    fh.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { hora = [...fh.children].indexOf(b); ver(); } });
+    ver();
+  }
+
+  // Mensaje del final: arma el texto de WhatsApp y del mail
+  const fT = document.getElementById('fTengo'), fN = document.getElementById('fNecesito'), mide = document.getElementById('mide');
+  const llenar = (el, ops) => { el.innerHTML = ops.map(o => `<option>${esc(o)}</option>`).join(''); };
+  llenar(fT, ['un negocio','una barbería','un local de comida','una tienda','un estudio','un consultorio','un emprendimiento']);
+  llenar(fN, services.map(v => v.pide).concat('ayuda para decidir'));
+  const armar = () => {
+    [fT, fN].forEach(el => {
+      const f = parseFloat(getComputedStyle(el).fontSize);
+      mide.style.fontSize = f + 'px'; mide.textContent = el.value;
+      el.style.width = Math.ceil(mide.offsetWidth + f * .7) + 'px';
+    });
+    const m = `Hola Luciano, tengo ${fT.value} y necesito ${fN.value}. Vi tu portfolio y quería consultarte.`;
+    document.getElementById('fEnviar').href = 'https://wa.me/5493516598378?text=' + encodeURIComponent(m);
+    document.getElementById('fMail').href = 'mailto:lchelmes1011@gmail.com?subject=Consulta%20desde%20el%20portfolio&body=' + encodeURIComponent(m);
+  };
+  [fT, fN].forEach(el => el.addEventListener('change', armar));
+  addEventListener('resize', armar); armar();
+  if (document.fonts) document.fonts.ready.then(armar);
+  srows.addEventListener('click', e => { const b = e.target.closest('[data-pide]'); if (b) { fN.value = b.dataset.pide; armar(); } });
 
   // Opiniones
   const qcard = r => `<figure class="quote"><span class="qm" aria-hidden="true">“</span><p>${esc(r.texto)}</p><figcaption class="who"><i aria-hidden="true">${esc(r.nombre[0])}</i><div><b>${esc(r.nombre)}</b><span>${esc(r.negocio)}</span></div></figcaption></figure>`;
@@ -639,35 +707,32 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   document.getElementById('lane2').innerHTML = reduce ? '' : loop(b);
   if (reduce) document.querySelector('.lane.rev').remove();
 
-  // Stack del hero: rota capturas de proyectos
-  const stack = document.getElementById('stack'), caption = document.getElementById('caption');
-  const order = [8,1,11,3,9,0,12,4,10,2,7,5,13,6];
-  let next = 0;
-  const mk = () => { const p = projects[order[next++ % order.length]]; return p; };
-  const shotHTML = p => `<div class="bar"><i></i><i></i><i></i><em>${esc(host(p.link))}</em></div><img src="${esc(p.shot)}" alt="" width="1000" height="506">`;
-  const els = [0,1,2].map(i => { const d = document.createElement('div'); const p = mk(); d.className = 'shot p' + i; d.dataset.name = p.cliente; d.dataset.rubro = p.rubro; d.innerHTML = shotHTML(p); stack.appendChild(d); return d; });
-  const setCap = () => { const f = els.find(e => e.classList.contains('p0')); if (f) caption.innerHTML = `Ahora: <b>${esc(f.dataset.name)}</b> · ${esc(f.dataset.rubro)}`; };
-  setCap();
-  if (!reduce) {
-    setInterval(() => {
-      if (document.hidden) return;
-      const front = els.find(e => e.classList.contains('p0'));
-      els.forEach(e => {
-        if (e.classList.contains('p1')) e.className = 'shot p0';
-        else if (e.classList.contains('p2')) e.className = 'shot p1';
-      });
-      front.className = 'shot out';
-      setCap();
-      setTimeout(() => {
-        const p = mk();
-        front.className = 'shot p2h';
-        front.dataset.name = p.cliente; front.dataset.rubro = p.rubro;
-        front.innerHTML = shotHTML(p);
-        void front.offsetWidth;
-        front.className = 'shot p2';
-      }, 900);
-    }, 3400);
-  }
+  // Hero: el rubro del título y la portada abierta van juntos
+  const aba = document.getElementById('aba'), para = document.getElementById('para');
+  aba.innerHTML = destacados.map(p => `<a href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="Ver sitio de ${esc(p.cliente)}"><img src="${esc(p.shot)}" alt="" width="1374" height="${p.alto}"></a>`).join('');
+  const tapas = [...aba.children];
+  let act = -1, rueda = 0, cambio = 0;
+  const mostrar = k => {
+    if (k === act) return;
+    const primera = act < 0; act = k;
+    tapas.forEach((t, i) => t.classList.toggle('act', i === k));
+    const poner = () => { para.firstElementChild.textContent = destacados[act].para + '.'; };
+    if (primera || reduce) return poner();
+    clearTimeout(cambio);
+    para.classList.add('sale');
+    cambio = setTimeout(() => {
+      poner(); para.classList.remove('sale'); para.classList.add('entra');
+      void para.offsetWidth; para.classList.remove('entra');
+    }, 320);
+  };
+  const frenar = () => { clearInterval(rueda); rueda = 0; };
+  const girar = () => { if (!reduce && !rueda) rueda = setInterval(() => { if (!document.hidden && scrollY < innerHeight) mostrar((act + 1) % tapas.length); }, 3200); };
+  mostrar(0); girar();
+  tapas.forEach((t, i) => {
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { frenar(); mostrar(i); } });
+    t.addEventListener('focus', () => { frenar(); mostrar(i); });
+  });
+  aba.addEventListener('pointerleave', girar);
 
   // Parallax + luz que sigue al mouse en el hero
   const hero = document.querySelector('.hero'), spot = document.getElementById('spot');
@@ -676,27 +741,11 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       spot.style.transform = `translate(${x - 380}px, ${y - 380}px)`;
-      const nx = (e.clientX / innerWidth - .5), ny = (e.clientY / innerHeight - .5);
-      stack.style.transform = `rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg)`;
     });
-    hero.addEventListener('pointerleave', () => { stack.style.transform = ''; });
   } else { spot.style.display = 'none'; }
 
   // Entrada
   requestAnimationFrame(() => document.body.classList.add('ready'));
-
-  // Contadores
-  const counters = document.querySelectorAll('[data-count]');
-  if (!reduce) {
-    counters.forEach(el => {
-      const end = +el.dataset.count; el.textContent = '0';
-      setTimeout(() => {
-        const t0 = performance.now(), dur = 1400;
-        const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      }, 1000);
-    });
-  }
 
   // Reveal al scroll
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.05, rootMargin:'0px 0px 20% 0px'});
@@ -748,8 +797,8 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
     addEventListener('pointermove', e => {
       tx = e.clientX; ty = e.clientY; cur.style.opacity = 1;
       const el = document.elementFromPoint(tx, ty);
-      cur.classList.toggle('big', !!(el && el.closest('.vent')));
-      cur.classList.toggle('dark', !!(el && el.closest('.hero,.services,.contact,.mnav,.proy.osc')));
+      cur.classList.toggle('big', !!(el && el.closest('.vent,.aba a.act')));
+      cur.classList.toggle('dark', !!(el && el.closest('.hero,.services,.mnav,.proy.osc')));
     });
     document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
     const loopCur = () => { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loopCur); };
