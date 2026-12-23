@@ -90,7 +90,7 @@ h2{font-size:clamp(38px,6vw,76px)}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
-header.solid{background:rgba(67,9,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(241,232,216,.1)}
+header.solid{background:rgba(67,9,26,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(241,232,216,.1)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;color:var(--crudo)}
 .logo{font-family:var(--display);font-weight:500;font-size:20px;text-decoration:none;letter-spacing:-.01em}
 .logo b{color:var(--lima)}
@@ -165,28 +165,49 @@ header.solid{background:rgba(67,9,26,.82);backdrop-filter:blur(14px);-webkit-bac
 .fill .wd.on{opacity:1}
 
 /* trabajos */
-.work{padding:0 0 clamp(90px,12vw,150px)}
-.work-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.work-head{margin-bottom:clamp(40px,5vw,72px)}
 .work h2{color:var(--bordo);max-width:11em}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:var(--r);background:#FBF6EC;box-shadow:0 1px 0 rgba(94,18,36,.08),0 20px 40px -28px rgba(67,9,26,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .5s;transform-style:preserve-3d;will-change:transform}
-.card:hover{box-shadow:0 30px 60px -24px rgba(67,9,26,.45)}
-.card.hide{display:none}
-.thumb{position:relative;margin:10px 10px 0;border-radius:14px;overflow:hidden;background:var(--crudo2)}
-.thumb img{width:100%;height:auto;aspect-ratio:1000/540;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),filter .6s}
-.card:hover .thumb img{transform:scale(1.07)}
-.veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(67,9,26,.85),rgba(67,9,26,0) 60%);display:flex;align-items:end;justify-content:end;padding:14px;opacity:0;transition:opacity .45s var(--ease)}
-.veil span{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--bordo);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transform:translateY(14px);transition:transform .45s var(--ease)}
-.card:hover .veil,.card:focus-visible .veil{opacity:1}
-.card:hover .veil span,.card:focus-visible .veil span{transform:none}
-.cbody{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.ctop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card h3{font-size:24px;font-weight:500;color:var(--ink)}
-.tag{flex:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(94,18,36,.09);color:var(--bordo)}
-.card p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
-.more{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--bordo);display:inline-flex;gap:6px;align-items:center}
-.more i{font-style:normal;transition:transform .35s var(--ease)}
-.card:hover .more i{transform:translate(4px,-4px)}
+
+/* destacados: cada .proy es sticky, el siguiente sube y tapa al anterior */
+.proy{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);color:var(--fg)}
+.proy :focus-visible{outline-color:var(--fg)}
+.proy-in{height:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3.5vw,64px);align-items:center;padding:74px clamp(20px,3vw,48px) 0 max(56px,(100% - 1240px)/2);transform-origin:50% 0;will-change:transform}
+.proy-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.proy-txt p{margin:0;line-height:1.5}
+.proy .rubro{font-weight:500}
+.proy h3{font-size:clamp(44px,5.4vw,92px);font-weight:500;line-height:.95;letter-spacing:-.02em;hyphens:none;-webkit-hyphens:none}
+.proy .desc{max-width:36ch}
+.proy ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid;width:100%;max-width:340px;display:grid;gap:2px;font-size:15px}
+.proy .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.proy .btn{min-height:48px;padding:0 24px;background:var(--fg);color:var(--bg)}
+.proy .btn:hover{transform:translateY(-2px)}
+.proy .igual{font-weight:500;text-underline-offset:5px;padding:12px 0}
+.vent{display:block;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.32);text-decoration:none;background:#1b1416;color:#efe6e2;transform:translateX(var(--x,0));transition:transform .5s var(--ease)}
+.vent:hover{transform:translateX(var(--x,0)) translateY(-8px)}
+.vent .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;font-size:13px}
+.vent .bar i{width:9px;height:9px;border-radius:50%;background:#6d5b5f}
+.vent .bar em{font-style:normal;margin-left:8px}
+.vent img{width:100%;height:auto}
+.puntos{position:fixed;left:4px;top:50%;transform:translateY(-50%);z-index:5;display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.puntos.on{opacity:1;visibility:visible}
+.puntos button{width:44px;height:30px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.puntos button::before{content:"";width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.45;transition:height .3s var(--ease),opacity .3s}
+.puntos button.act::before{height:26px;opacity:1}
+
+/* más proyectos */
+.mas{padding:clamp(80px,10vw,140px) 0 clamp(90px,12vw,150px)}
+.mas-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
+.mas h2{margin-bottom:40px}
+.mas ol{list-style:none;margin:0;padding:0;border-top:1px solid #cdb9a6}
+.mas li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 20px;padding:16px 0;border-bottom:1px solid #cdb9a6;text-decoration:none;transition:padding .35s var(--ease),color .2s}
+.mas li b{font:500 clamp(24px,2.6vw,36px)/1.1 var(--display);letter-spacing:-.015em}
+.mas li span{color:var(--muted);font-size:15px}
+.mas li img{display:none}
+.mas li a.act{padding-left:16px;color:var(--bordo)}
+.mas :focus-visible{outline-color:var(--bordo)}
+.prev{position:sticky;top:110px;align-self:start;border-radius:14px;overflow:hidden;background:var(--bordo);aspect-ratio:1000/506;box-shadow:0 24px 60px rgba(67,9,26,.25)}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
+.prev img.act{opacity:1}
 
 /* servicios */
 .services{position:relative;background:var(--bordo);color:var(--crudo);padding:clamp(90px,12vw,150px) 0;overflow:hidden}
@@ -237,7 +258,6 @@ footer button:hover{color:var(--lima)}
 [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 [data-r].in{opacity:1;transform:none}
 .no-js [data-r]{opacity:1;transform:none}
-.card.in{transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .6s var(--ease)}
 .srow.in{transition:color .45s var(--ease),padding .45s var(--ease),opacity 1s var(--ease),transform 1s var(--ease)}
 
 /* cursor */
@@ -275,10 +295,24 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   .srow:hover .arr{transform:rotate(-45deg);border-color:var(--bordo);background:var(--bordo);color:var(--lima)}
 }
 @media (max-width:1020px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-grid{grid-template-columns:minmax(0,1fr)}
   .stage{max-width:560px;width:100%;margin:10px auto 0;aspect-ratio:1/.82}
   .shot{top:26%}
+}
+@media (max-width:860px){
+  .proy-in{grid-template-columns:minmax(0,1fr);align-content:center;gap:26px;padding:74px 20px 0}
+  .vent{order:-1}.vent:hover{transform:translateX(var(--x,0))}
+  .proy-txt{gap:12px}.proy ul,.puntos,.prev{display:none}
+  .mas-grid{grid-template-columns:minmax(0,1fr)}
+  .mas li a{grid-template-columns:112px minmax(0,1fr)}
+  .mas li a.act{padding-left:0;color:inherit}
+  .mas li img{display:block;width:100%;height:auto;grid-row:1/3;border-radius:8px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .mas li b{align-self:end}.mas li span{align-self:start}
+}
+@media (max-height:540px){
+  .proy{position:relative;height:auto}
+  .proy-in{padding-block:40px}
+  .puntos{display:none}
 }
 @media (max-width:820px){
   .links{display:none}.burger{display:block}
@@ -297,14 +331,6 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   .about h2{font-size:clamp(24px,7vw,30px)}
   .srow h3{font-size:clamp(22px,7vw,32px)}
   .contact h2{font-size:clamp(32px,11vw,56px)}
-  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
-  .thumb{margin:6px 6px 0}
-  .thumb img{aspect-ratio:1000/540}
-  .cbody{padding:12px 14px 14px;gap:5px}
-  .card h3{font-size:18px}
-  .card p{font-size:13.5px;line-height:1.45}
-  .tag{font-size:11px;padding:4px 9px}
-  .more{font-size:13.5px;padding-top:4px}
   .hero{padding-top:110px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stat{padding:18px 8px 0 0}.stat+.stat{padding-left:12px}
@@ -392,11 +418,16 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 </section>
 
 <section class="work" id="trabajos">
-  <div class="wrap">
-    <div class="work-head">
-      <h2 data-r>Proyectos reales, negocios reales.</h2>
+  <div class="wrap work-head">
+    <h2 data-r>Proyectos reales, negocios reales.</h2>
+  </div>
+  <div id="destacados"></div>
+  <div class="puntos" id="puntos" role="group" aria-label="Ir a un proyecto destacado"></div>
+  <div class="mas">
+    <div class="wrap">
+      <h2 data-r>Más proyectos</h2>
+      <div class="mas-grid"><ol id="masLista"></ol><div class="prev" id="masPrev" aria-hidden="true"></div></div>
     </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -513,6 +544,17 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
     {cliente:'SB Estudio', rubro:'Diseño de interiores', cat:'other', resultado:'Portfolio de un estudio de diseño interiorista con proyectos reales, proceso de trabajo y reserva de consulta online.', link:'https://sbestudio.vercel.app', shot:'img/sbestudio.jpg'},
     {cliente:'Obsidiana', rubro:'Terapias holísticas', cat:'other', resultado:'Página para terapias holísticas y vibracionales en Córdoba y online, con reserva de consulta y contacto directo por WhatsApp.', link:'https://obsidianaterapias.vercel.app', shot:'img/obsidiana.jpg'}
   ];
+  // Destacados, en orden. "cliente" tiene que coincidir con un proyecto de la lista de arriba;
+  // los que no están acá aparecen solos en "Más proyectos". bg y fg salen de la marca del cliente.
+  const destacados = [
+    {cliente:'Orbe', shot:'img/destacados/orbe.webp', alto:828, bg:'#101012', fg:'#F4F0E6', oscuro:true, texto:'Tienda online de relojes de diseño propio, para comprar directo desde el sitio.', puntos:['Ficha de producto detallada','Cuotas sin interés','Precio por transferencia']},
+    {cliente:'Fufa Food', shot:'img/destacados/fufa.webp', alto:798, bg:'#FFD400', fg:'#14110A', texto:'La carta completa de un local de Alta Córdoba, con pedidos que llegan por WhatsApp.', puntos:['Carta con carrito','Zonas de delivery','Reserva del local para eventos']},
+    {cliente:'Tossi Barbería', shot:'img/destacados/tossi.webp', alto:833, bg:'#6A1426', fg:'#FBF6EE', oscuro:true, texto:'Los clientes eligen barbero, día y hora. La agenda se maneja desde un panel.', puntos:['Turnos online por barbero','Precios claros','Panel de administración']},
+    {cliente:'SB Estudio', shot:'img/destacados/sb.webp', alto:797, bg:'#5A6038', fg:'#F6EFE2', oscuro:true, texto:'Portfolio de una interiorista, con sus proyectos, su forma de trabajar y la reserva de consulta.', puntos:['Proyectos por categoría','Comparador antes y después','Reserva de consulta']},
+    {cliente:'Homer', shot:'img/destacados/homer.webp', alto:802, bg:'#E8643F', fg:'#1A1512', texto:'Tienda de alimento para perros y gatos con entrega a domicilio en Córdoba.', puntos:['Catálogo filtrable por marca','Calculadora de ración','Costo de envío por zona']},
+    {cliente:'Obsidiana', shot:'img/destacados/obsidiana.webp', alto:802, bg:'#C793BF', fg:'#35102F', texto:'El espacio online de una terapeuta de Alta Córdoba, para conocerla y reservar un encuentro.', puntos:['Reserva guiada paso a paso','Sesiones presenciales y online','Contacto por WhatsApp']}
+  ].map(d => ({...projects.find(p => p.cliente === d.cliente), ...d}));
+  const otros = projects.filter(p => !destacados.some(d => d.cliente === p.cliente));
   const services = [
     {titulo:'Páginas web', detalle:'Landings claras y rápidas, pensadas para que te contacten desde el celular.'},
     {titulo:'Sistemas de turnos', detalle:'Tus clientes reservan online y vos ves la agenda ordenada, sin mensajes cruzados.'},
@@ -530,17 +572,60 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const host = u => u.replace(/^https?:\/\//,'');
 
-  // Proyectos
-  const grid = document.getElementById('grid');
-  grid.innerHTML = projects.map(p => `
-    <a class="card" data-r href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(p.cliente)}: ver sitio">
-      <div class="thumb"><img src="${esc(p.shot)}" alt="${esc(p.cliente)}" width="1000" height="540" loading="lazy"><div class="veil"><span>Ver sitio ↗</span></div></div>
-      <div class="cbody">
-        <div class="ctop"><h3>${esc(p.cliente)}</h3><span class="tag">${esc(p.rubro)}</span></div>
-        <p>${esc(p.resultado)}</p>
-        <span class="more">Ver sitio <i>↗</i></span>
+  // Proyectos destacados
+  const zona = document.getElementById('destacados'), puntos = document.getElementById('puntos');
+  zona.innerHTML = destacados.map((p, i) => `
+    <article class="proy${p.oscuro ? ' osc' : ''}" style="--bg:${p.bg};--fg:${p.fg}"><div class="proy-in">
+      <div class="proy-txt">
+        <p class="rubro">${esc(p.rubro)}</p>
+        <h3>${esc(p.cliente)}</h3>
+        <p class="desc">${esc(p.texto)}</p>
+        <ul>${p.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="acc">
+          <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="Ver sitio de ${esc(p.cliente)}">Ver sitio</a>
+          <a class="igual" href="https://wa.me/5493516598378?text=${encodeURIComponent(`Hola! Vi ${p.cliente} en tu portfolio y quiero algo así para mi negocio.`)}" target="_blank" rel="noopener">Quiero algo así</a>
+        </div>
       </div>
-    </a>`).join('');
+      <a class="vent" href="${esc(p.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><em>${esc(host(p.link))}</em></div>
+        <img src="${esc(p.shot)}" alt="" width="1374" height="${p.alto}" loading="lazy">
+      </a>
+    </div></article>`).join('');
+  puntos.innerHTML = destacados.map(p => `<button type="button" aria-label="${esc(p.cliente)}"></button>`).join('');
+
+  // Al scrollear: el tapado se achica y la ventana del que entra se desliza a su lugar
+  const proys = [...zona.children], pts = [...puntos.children];
+  let pend = 0;
+  const pintarProys = () => {
+    pend = 0;
+    const alto = proys[0].offsetHeight, y = -zona.getBoundingClientRect().top / alto, ult = proys.length - 1;
+    const pega = getComputedStyle(proys[0]).position === 'sticky';
+    const k = Math.max(0, Math.min(ult, Math.round(y)));
+    puntos.classList.toggle('on', pega && y > -.3 && y < ult + .3);
+    puntos.style.color = destacados[k].fg;
+    pts.forEach((b, i) => b.classList.toggle('act', i === k));
+    if (reduce) return;
+    proys.forEach((p, i) => {
+      const sale = pega && i < ult ? Math.max(0, Math.min(1, y - i)) : 0;
+      const entra = pega && innerWidth > 860 ? Math.max(0, Math.min(1, i - y)) : 0;
+      const n = p.firstElementChild;
+      n.style.transform = sale ? `scale(${1 - sale * .07})` : '';
+      n.style.opacity = 1 - sale * .5;
+      n.lastElementChild.style.setProperty('--x', entra * 16 + 'vw');
+    });
+  };
+  const pedirProys = () => { if (!pend) pend = requestAnimationFrame(pintarProys); };
+  addEventListener('scroll', pedirProys, {passive:true}); addEventListener('resize', pedirProys); pintarProys();
+  pts.forEach((b, i) => b.addEventListener('click', () => scrollTo({top: zona.getBoundingClientRect().top + scrollY + i * proys[0].offsetHeight})));
+
+  // Más proyectos: lista con vista previa (en el celular, miniatura en cada fila)
+  const lista = document.getElementById('masLista'), prev = document.getElementById('masPrev');
+  lista.innerHTML = otros.map(p => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(p.shot)}" alt="" width="1000" height="506" loading="lazy"><b>${esc(p.cliente)}</b><span>${esc(p.rubro)}</span></a></li>`).join('');
+  prev.innerHTML = otros.map(p => `<img src="${esc(p.shot)}" alt="" loading="lazy">`).join('');
+  const filas = [...lista.querySelectorAll('a')], vistas = [...prev.children];
+  const verFila = k => { filas.forEach((f, i) => f.classList.toggle('act', i === k)); vistas.forEach((v, i) => v.classList.toggle('act', i === k)); };
+  filas.forEach((f, i) => { f.addEventListener('pointerenter', () => verFila(i)); f.addEventListener('focus', () => verFila(i)); });
+  verFila(0);
 
   // Servicios
   document.getElementById('srows').innerHTML = services.map(s => `
@@ -615,8 +700,7 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
 
   // Reveal al scroll
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.05, rootMargin:'0px 0px 20% 0px'});
-  document.querySelectorAll('[data-r]').forEach((el, i) => {
-    if (el.classList.contains('card')) el.style.transitionDelay = (i % 3) * 0.08 + 's';
+  document.querySelectorAll('[data-r]').forEach(el => {
     io.observe(el);
     el.addEventListener('transitionend', () => { if (el.classList.contains('in')) el.style.transitionDelay = ''; }, {once:true});
   });
@@ -649,16 +733,8 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
   mnav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Tilt 3D en tarjetas + botones magnéticos + cursor
+  // Botones magnéticos + cursor
   if (fine && !reduce) {
-    grid.addEventListener('pointermove', e => {
-      const c = e.target.closest('.card'); if (!c) return;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
-    });
-    grid.addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
-
     document.querySelectorAll('.mag').forEach(btn => {
       btn.addEventListener('pointermove', e => {
         const r = btn.getBoundingClientRect();
@@ -672,8 +748,8 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
     addEventListener('pointermove', e => {
       tx = e.clientX; ty = e.clientY; cur.style.opacity = 1;
       const el = document.elementFromPoint(tx, ty);
-      cur.classList.toggle('big', !!(el && el.closest('.card')));
-      cur.classList.toggle('dark', !!(el && el.closest('.hero,.services,.contact,.mnav')));
+      cur.classList.toggle('big', !!(el && el.closest('.vent')));
+      cur.classList.toggle('dark', !!(el && el.closest('.hero,.services,.contact,.mnav,.proy.osc')));
     });
     document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
     const loopCur = () => { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loopCur); };
@@ -703,7 +779,7 @@ dialog::backdrop{background:rgba(43,5,15,.6);backdrop-filter:blur(4px)}
     document.getElementById('dPrefs').close();
   });
 
-  addEventListener('claude:export', e => e.detail && e.detail.setRows && e.detail.setRows('#grid', projects.map(p => ({Proyecto:p.cliente, Rubro:p.rubro, Resultado:p.resultado, Sitio:p.link}))));
+  addEventListener('claude:export', e => e.detail && e.detail.setRows && e.detail.setRows('#masLista', projects.map(p => ({Proyecto:p.cliente, Rubro:p.rubro, Resultado:p.resultado, Sitio:p.link}))));
 }
 </script>
 </body>
